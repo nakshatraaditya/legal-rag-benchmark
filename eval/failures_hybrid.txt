@@ -1,0 +1,7 @@
+FAILURES - backend=hybrid, top_k=7  (1 of 42)
+
+[saas_test_03] What is the effective date?
+  expected: 1 February 2026
+  reason:   RETRIEVAL MISS, WRONG ANSWER
+  answer:   The effective date is 1 February, per [Source 1].
+

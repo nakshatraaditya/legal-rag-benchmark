@@ -1,0 +1,55 @@
+{
+  "Mutual_NDA.pdf": {
+    "type": "Mutual NDA",
+    "party_a": "Northwind Analytics Ltd",
+    "party_b": "Brightwater Software Ltd",
+    "effective_date": "15 March 2026",
+    "term": "3 years",
+    "confidentiality_survival": "5 years from disclosure",
+    "termination_notice": "30 days",
+    "governing_law": "England and Wales"
+  },
+  "Employment_Agreement.pdf": {
+    "type": "Employment",
+    "employer": "Meridian Logistics Ltd",
+    "employee": "Priya Chandra",
+    "job_title": "Senior Data Analyst",
+    "start_date": "1 April 2026",
+    "salary": "\u00a352,000 per annum",
+    "probation": "6 months",
+    "hours": "37.5 per week",
+    "holiday": "25 days",
+    "notice_employee": "1 month",
+    "notice_employer": "3 months",
+    "non_solicit": "6 months",
+    "governing_law": "England and Wales"
+  },
+  "SaaS_Subscription_Agreement.pdf": {
+    "type": "SaaS",
+    "provider": "CloudNimbus Technologies Ltd",
+    "customer": "Harbourview Retail Group Ltd",
+    "effective_date": "1 February 2026",
+    "initial_term": "12 months (auto-renewing)",
+    "fee": "\u00a32,400 per month",
+    "payment_terms": "30 days",
+    "uptime_sla": "99.9%",
+    "termination_convenience": "60 days",
+    "liability_cap": "fees paid in preceding 12 months",
+    "governing_law": "Scotland"
+  },
+  "Commercial_Lease.pdf": {
+    "type": "Commercial Lease",
+    "landlord": "Kingsgate Properties Ltd",
+    "tenant": "Emberline Coffee Ltd",
+    "premises": "Unit 4, 88 Canalside Way, Birmingham B1 2LP",
+    "commencement": "1 May 2026",
+    "term": "5 years",
+    "annual_rent": "\u00a336,000",
+    "monthly_rent": "\u00a33,000",
+    "rent_review": "every 2 years",
+    "deposit": "\u00a39,000",
+    "break_clause": "after 3 years, 6 months notice",
+    "permitted_use": "caf\u00e9 and coffee shop",
+    "governing_law": "England and Wales"
+  }
+}

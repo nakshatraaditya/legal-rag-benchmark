@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      # The test suite uses HashingEmbedder, so no model download and no network.
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install chromadb rank-bm25 pyyaml pytest ruff
+
+      - name: Lint
+        run: ruff check legal_rag eval tests
+
+      - name: Test
+        run: pytest tests -q

@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Tooling caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Environments
+.venv/
+venv/
+env/
+
+# Local model / vector store data
+.legal_rag/
+*.gguf
+chroma.sqlite3
+
+# OS / editor
+.DS_Store
+*.bak
+
+# CUAD corpus — regenerate deterministically with eval/build_cuad.py --seed 0
+eval/corpus_cuad/
+
+# Local Claude Code settings
+.claude/settings.local.json

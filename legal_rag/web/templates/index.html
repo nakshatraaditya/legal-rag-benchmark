@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Legal RAG — Offline Document Assistant</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --surface: #1a1d27;
+    --surface2: #232635;
+    --border: #2e3148;
+    --accent: #6366f1;
+    --accent-hover: #818cf8;
+    --text: #e2e4f0;
+    --text-muted: #7c7f99;
+    --green: #22c55e;
+    --red: #ef4444;
+    --yellow: #f59e0b;
+    --radius: 8px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, sans-serif; height: 100dvh; display: flex; flex-direction: column; }
+
+  /* ── Header ── */
+  header { display: flex; align-items: center; justify-content: space-between; padding: 12px 20px; border-bottom: 1px solid var(--border); background: var(--surface); flex-shrink: 0; }
+  .logo { font-weight: 700; font-size: 1rem; display: flex; align-items: center; gap: 8px; }
+  .logo span.badge { font-size: 0.65rem; background: var(--accent); color: #fff; padding: 2px 6px; border-radius: 4px; font-weight: 600; letter-spacing: .04em; }
+  #status-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--text-muted); }
+  #status-dot.ok { background: var(--green); }
+  #status-dot.err { background: var(--red); }
+
+  /* ── Layout ── */
+  .layout { display: flex; flex: 1; overflow: hidden; }
+
+  /* ── Sidebar ── */
+  aside { width: 260px; flex-shrink: 0; background: var(--surface); border-right: 1px solid var(--border); display: flex; flex-direction: column; overflow: hidden; }
+  .sidebar-section { padding: 16px; border-bottom: 1px solid var(--border); }
+  .sidebar-section h3 { font-size: 0.7rem; text-transform: uppercase; letter-spacing: .08em; color: var(--text-muted); margin-bottom: 10px; }
+
+  /* Matter filter */
+  #matter-select { width: 100%; background: var(--surface2); border: 1px solid var(--border); color: var(--text); padding: 6px 10px; border-radius: var(--radius); font-size: 0.85rem; }
+
+  /* Upload */
+  .upload-zone { border: 2px dashed var(--border); border-radius: var(--radius); padding: 16px; text-align: center; cursor: pointer; transition: border-color .2s; font-size: 0.8rem; color: var(--text-muted); }
+  .upload-zone:hover { border-color: var(--accent); color: var(--text); }
+  .upload-zone input { display: none; }
+  #matter-input { width: 100%; background: var(--surface2); border: 1px solid var(--border); color: var(--text); padding: 6px 10px; border-radius: var(--radius); font-size: 0.85rem; margin-top: 8px; }
+  #matter-input::placeholder { color: var(--text-muted); }
+  .btn { display: block; width: 100%; padding: 7px; border-radius: var(--radius); border: none; cursor: pointer; font-size: 0.85rem; font-weight: 600; margin-top: 8px; transition: background .15s; }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: var(--accent-hover); }
+  .btn-primary:disabled { opacity: .5; cursor: not-allowed; }
+  #upload-status { font-size: 0.75rem; margin-top: 6px; min-height: 18px; word-break: break-word; line-height: 1.5; }
+
+  /* Stats */
+  .stat { display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 4px; }
+  .stat .val { color: var(--accent-hover); font-weight: 600; }
+
+  /* Docs list */
+  .docs-list { flex: 1; overflow-y: auto; padding: 12px 16px; }
+  .doc-item { font-size: 0.78rem; padding: 5px 0; border-bottom: 1px solid var(--border); color: var(--text-muted); }
+  .doc-item:last-child { border-bottom: none; }
+  .doc-matter { font-size: 0.68rem; color: var(--accent-hover); }
+
+  /* ── Chat area ── */
+  main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+  #messages { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+
+  .msg { max-width: 720px; }
+  .msg.user { align-self: flex-end; }
+  .msg.assistant { align-self: flex-start; width: 100%; }
+  .msg-bubble { padding: 12px 16px; border-radius: var(--radius); line-height: 1.6; font-size: 0.88rem; white-space: pre-wrap; word-break: break-word; }
+  .msg.user .msg-bubble { background: var(--accent); color: #fff; border-bottom-right-radius: 2px; }
+  .msg.assistant .msg-bubble { background: var(--surface); border: 1px solid var(--border); border-bottom-left-radius: 2px; }
+  .msg-sources { margin-top: 8px; font-size: 0.72rem; color: var(--text-muted); }
+  .msg-sources span { background: var(--surface2); padding: 2px 6px; border-radius: 4px; margin-right: 4px; }
+
+  .thinking { display: flex; gap: 4px; align-items: center; padding: 8px 0; }
+  .thinking span { width: 6px; height: 6px; background: var(--text-muted); border-radius: 50%; animation: bounce 1.2s infinite; }
+  .thinking span:nth-child(2) { animation-delay: .2s; }
+  .thinking span:nth-child(3) { animation-delay: .4s; }
+  @keyframes bounce { 0%,80%,100% { transform: translateY(0); } 40% { transform: translateY(-6px); } }
+
+  /* Input bar */
+  .input-bar { padding: 14px 20px; border-top: 1px solid var(--border); background: var(--surface); display: flex; gap: 10px; flex-shrink: 0; }
+  #question-input { flex: 1; background: var(--surface2); border: 1px solid var(--border); color: var(--text); padding: 10px 14px; border-radius: var(--radius); font-size: 0.9rem; resize: none; min-height: 44px; max-height: 140px; outline: none; }
+  #question-input:focus { border-color: var(--accent); }
+  #question-input::placeholder { color: var(--text-muted); }
+  #send-btn { background: var(--accent); border: none; color: #fff; padding: 10px 16px; border-radius: var(--radius); cursor: pointer; font-size: 1.1rem; flex-shrink: 0; align-self: flex-end; transition: background .15s; }
+  #send-btn:hover { background: var(--accent-hover); }
+  #send-btn:disabled { opacity: .5; cursor: not-allowed; }
+
+  .empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 1; gap: 10px; color: var(--text-muted); font-size: 0.85rem; }
+  .empty-state .icon { font-size: 2.5rem; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 5px; } ::-webkit-scrollbar-track { background: transparent; } ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    ⚖️ Legal RAG
+    <span class="badge">OFFLINE</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px;font-size:0.8rem;color:var(--text-muted)">
+    <div id="status-dot"></div>
+    <span id="status-text">Connecting…</span>
+  </div>
+</header>
+
+<div class="layout">
+  <aside>
+    <div class="sidebar-section">
+      <h3>Filter by Matter</h3>
+      <select id="matter-select">
+        <option value="">All matters</option>
+      </select>
+    </div>
+
+    <div class="sidebar-section">
+      <h3>Upload Document</h3>
+      <label class="upload-zone" id="drop-zone">
+        <input type="file" id="file-input" accept=".pdf,.docx,.txt" multiple>
+        <div>📄 Drop PDF / DOCX here<br><small>or click to browse</small></div>
+      </label>
+      <input type="text" id="matter-input" placeholder="Matter name (e.g. acme_nda)" />
+      <button class="btn btn-primary" id="upload-btn" disabled>Upload</button>
+      <div id="upload-status"></div>
+    </div>
+
+    <div class="sidebar-section">
+      <h3>Stats</h3>
+      <div class="stat"><span>Chunks stored</span><span class="val" id="stat-chunks">—</span></div>
+      <div class="stat"><span>Matters</span><span class="val" id="stat-matters">—</span></div>
+      <div class="stat"><span>LLM backend</span><span class="val" id="stat-llm">—</span></div>
+      <button class="btn" id="clear-btn" style="background:transparent;border:1px solid var(--border);color:var(--red);margin-top:12px;font-size:0.75rem;" title="Remove all chunks (use after accidental re-uploads)">🗑 Clear all chunks</button>
+      <div id="clear-status" style="font-size:0.72rem;margin-top:4px;"></div>
+    </div>
+  </aside>
+
+  <main>
+    <div id="messages">
+      <div class="empty-state" id="empty-state">
+        <div class="icon">⚖️</div>
+        <div>Upload a document, then ask a question.</div>
+        <div style="font-size:0.75rem;color:var(--text-muted)">All data stays on your machine.</div>
+      </div>
+    </div>
+
+    <div class="input-bar">
+      <textarea id="question-input" rows="1" placeholder="Ask about your legal documents…"></textarea>
+      <button id="send-btn">➤</button>
+    </div>
+  </main>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+// ── Status ────────────────────────────────────────────────────────────────────
+async function refreshStatus() {
+  try {
+    const r = await fetch('/api/status');
+    const d = await r.json();
+    $('status-dot').className = d.llm_reachable ? 'ok' : 'err';
+    $('status-text').textContent = d.llm_reachable ? d.llm_backend + ' ready' : d.llm_backend + ' unreachable';
+    $('stat-chunks').textContent = d.total_chunks ?? '0';
+    $('stat-matters').textContent = (d.wings ?? []).length;
+    $('stat-llm').textContent = d.llm_backend ?? '—';
+  } catch {
+    $('status-dot').className = 'err';
+    $('status-text').textContent = 'Server offline';
+  }
+}
+
+async function refreshMatters() {
+  try {
+    const r = await fetch('/api/matters');
+    const d = await r.json();
+    const sel = $('matter-select');
+    // keep the "All matters" option
+    while (sel.options.length > 1) sel.remove(1);
+    for (const m of d.matters) {
+      const opt = document.createElement('option');
+      opt.value = m; opt.textContent = m;
+      sel.appendChild(opt);
+    }
+  } catch {}
+}
+
+// ── Upload ────────────────────────────────────────────────────────────────────
+const fileInput = $('file-input');
+const uploadBtn = $('upload-btn');
+const uploadStatus = $('upload-status');
+
+fileInput.addEventListener('change', () => {
+  uploadBtn.disabled = fileInput.files.length === 0;
+  if (fileInput.files.length) {
+    uploadStatus.textContent = `${fileInput.files.length} file(s) selected`;
+  }
+});
+
+// Drag-drop (DataTransfer.files is read-only — use a DataTransfer object workaround)
+const dropZone = $('drop-zone');
+['dragenter','dragover'].forEach(e => dropZone.addEventListener(e, ev => { ev.preventDefault(); dropZone.style.borderColor = 'var(--accent)'; }));
+['dragleave','drop'].forEach(e => dropZone.addEventListener(e, ev => { ev.preventDefault(); dropZone.style.borderColor = ''; }));
+dropZone.addEventListener('drop', ev => {
+  const dt = new DataTransfer();
+  for (const f of ev.dataTransfer.files) dt.items.add(f);
+  fileInput.files = dt.files;
+  fileInput.dispatchEvent(new Event('change'));
+});
+
+uploadBtn.addEventListener('click', async () => {
+  const files = fileInput.files;
+  if (!files.length) return;
+  const matter = $('matter-input').value.trim() || 'general';
+
+  uploadBtn.disabled = true;
+  uploadStatus.style.color = 'var(--text-muted)';
+  let totalChunks = 0;
+
+  for (const file of files) {
+    uploadStatus.textContent = `Uploading ${file.name}…`;
+    const fd = new FormData();
+    fd.append('file', file);
+    fd.append('matter', matter);
+    try {
+      const r = await fetch('/api/ingest', { method: 'POST', body: fd });
+      let d;
+      try { d = await r.json(); } catch { d = { detail: `HTTP ${r.status}` }; }
+      if (!r.ok) throw new Error(d.detail || `Server error ${r.status}`);
+      totalChunks += d.chunks_stored;
+      uploadStatus.style.color = 'var(--green)';
+      uploadStatus.innerHTML = `✓ <b>${file.name}</b> — ${d.chunks_stored} chunks stored`;
+    } catch (e) {
+      uploadStatus.style.color = 'var(--red)';
+      // Show the full error — wrap in a <pre> so long messages are readable
+      uploadStatus.innerHTML = `<b>✗ Upload failed:</b><br><code style="font-size:0.7rem;word-break:break-all;">${e.message}</code>`;
+      console.error('Upload error:', e);
+    }
+  }
+
+  await refreshStatus();
+  await refreshMatters();
+  uploadBtn.disabled = false;
+  fileInput.value = '';
+});
+
+// ── Clear ─────────────────────────────────────────────────────────────────────
+$('clear-btn').addEventListener('click', async () => {
+  if (!confirm('Delete ALL chunks from the palace? You will need to re-upload your documents.')) return;
+  $('clear-btn').disabled = true;
+  try {
+    const r = await fetch('/api/clear', { method: 'POST', headers: {'Content-Type':'application/json'}, body: '{}' });
+    const d = await r.json();
+    $('clear-status').style.color = 'var(--green)';
+    $('clear-status').textContent = `✓ Deleted ${d.deleted} chunks`;
+    await refreshStatus();
+    await refreshMatters();
+  } catch(e) {
+    $('clear-status').style.color = 'var(--red)';
+    $('clear-status').textContent = `Error: ${e.message}`;
+  } finally {
+    $('clear-btn').disabled = false;
+  }
+});
+
+// ── Chat ──────────────────────────────────────────────────────────────────────
+const messages = $('messages');
+const input = $('question-input');
+const sendBtn = $('send-btn');
+
+function appendMsg(role, text, sources) {
+  $('empty-state')?.remove();
+  const div = document.createElement('div');
+  div.className = `msg ${role}`;
+  const bubble = document.createElement('div');
+  bubble.className = 'msg-bubble';
+  bubble.textContent = text;
+  div.appendChild(bubble);
+
+  if (sources?.length) {
+    const src = document.createElement('div');
+    src.className = 'msg-sources';
+    src.innerHTML = '📎 ' + sources.map(s =>
+      `<span title="score: ${s.score}">${s.filename}${s.section ? ' — ' + s.section : ''}</span>`
+    ).join('');
+    div.appendChild(src);
+  }
+
+  messages.appendChild(div);
+  messages.scrollTop = messages.scrollHeight;
+  return bubble;
+}
+
+function appendThinking() {
+  $('empty-state')?.remove();
+  const div = document.createElement('div');
+  div.className = 'msg assistant';
+  div.innerHTML = '<div class="thinking"><span></span><span></span><span></span></div>';
+  div.id = 'thinking';
+  messages.appendChild(div);
+  messages.scrollTop = messages.scrollHeight;
+  return div;
+}
+
+async function sendQuestion() {
+  const q = input.value.trim();
+  if (!q) return;
+  input.value = '';
+  input.style.height = '';
+  sendBtn.disabled = true;
+
+  appendMsg('user', q);
+
+  const matter = $('matter-select').value || null;
+  const thinking = appendThinking();
+
+  try {
+    // Use streaming endpoint
+    const resp = await fetch('/api/query/stream', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ question: q, matter }),
+    });
+
+    thinking.remove();
+
+    if (!resp.ok) {
+      const err = await resp.json();
+      appendMsg('assistant', `Error: ${err.detail || 'Unknown error'}`);
+      return;
+    }
+
+    const bubble = appendMsg('assistant', '');
+    const reader = resp.body.getReader();
+    const decoder = new TextDecoder();
+    let full = '';
+
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      const token = decoder.decode(value);
+      full += token;
+      bubble.textContent = full;
+      messages.scrollTop = messages.scrollHeight;
+    }
+  } catch (e) {
+    thinking.remove();
+    appendMsg('assistant', `Connection error: ${e.message}`);
+  } finally {
+    sendBtn.disabled = false;
+    input.focus();
+  }
+}
+
+sendBtn.addEventListener('click', sendQuestion);
+input.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendQuestion(); }
+});
+
+// Auto-resize textarea
+input.addEventListener('input', () => {
+  input.style.height = '';
+  input.style.height = Math.min(input.scrollHeight, 140) + 'px';
+});
+
+// ── Init ──────────────────────────────────────────────────────────────────────
+(async () => {
+  await refreshStatus();
+  await refreshMatters();
+  setInterval(refreshStatus, 30000);
+})();
+</script>
+</body>
+</html>

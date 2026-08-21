@@ -1,0 +1,30 @@
+# Core
+mempalace>=3.0.0
+pdfplumber>=0.10.0
+python-docx>=1.1.0
+sentence-transformers>=2.7.0
+chromadb>=0.4.0
+rank-bm25>=0.2.2
+
+# LangChain benchmark backend
+langchain>=0.3.0
+langchain-community>=0.3.0
+langchain-chroma>=0.1.4
+
+# Web UI
+fastapi>=0.111.0
+uvicorn[standard]>=0.29.0
+python-multipart>=0.0.9
+
+# CLI
+click>=8.1.0
+rich>=13.0.0
+
+# LLM clients
+httpx>=0.27.0
+
+# Config
+pyyaml>=6.0
+
+# Optional: local LlamaCpp inference
+# llama-cpp-python>=0.2.0

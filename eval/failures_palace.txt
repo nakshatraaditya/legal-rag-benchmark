@@ -1,0 +1,19 @@
+FAILURES - backend=palace, top_k=7  (3 of 42)
+
+[employment_test_04] When does the employment start?
+  expected: 1 April 2026
+  reason:   WRONG ANSWER
+  answer:   According to [Source 1], the employment starts on April 1, 2026. This is stated in the "Parties and Commencement" section of the agreement, which specifies that the Employee's employment shall commence on this date.
+
+[saas_test_03] What is the effective date?
+  expected: 1 February 2026
+  reason:   RETRIEVAL MISS, WRONG ANSWER
+  answer:   The effective date is 1 February, per [Source 1].
+
+[lease_test_05] What is the term of the lease?
+  expected: Five years
+  reason:   RETRIEVAL MISS, WRONG ANSWER
+  answer:   The term of the lease is not explicitly stated in the provided excerpts. However, we can infer that the lease has a termination date, which is 30 April 2031, as mentioned in [Source 2: Commercial_Lease.pdf — 6. Break Clause].
+
+It's also wor
+
