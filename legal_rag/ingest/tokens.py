@@ -6,8 +6,8 @@ the tail is silently dropped and becomes unretrievable.
 """
 from __future__ import annotations
 
+from collections.abc import Callable
 from functools import lru_cache
-from typing import Callable
 
 # Conservative default if the real tokenizer cannot be loaded. English prose is
 # roughly four characters per token; legal text with citations runs denser.

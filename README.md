@@ -73,7 +73,7 @@ Gold spans are validated against the **chunked** corpus, not the raw text. A lab
 
 - **Absolute numbers are phrasing-dependent.** All 262 questions come from 41 fixed templates. A 16-question pilot with hand-written phrasings moved individual clauses by up to 18 rank positions and scored +12.5 points overall — directionally interesting but far too small to conclude (p=0.73). Read 31.7% as "answers a third of *these templated* questions", not as a general capability. Backend comparisons are unaffected, being paired on identical questions.
 - **Answer accuracy on CUAD is unmeasured.** Only retrieval has been evaluated on real contracts.
-- **`hybrid` rebuilds a BM25 index over the whole matter on every query** — O(corpus) per search, and it will not scale past this corpus size.
+- **`hybrid` keeps its BM25 index in memory.** The index for each matter is built on the first query and reused until chunks are added or removed (previously it was rebuilt on every query, O(corpus) per search). Memory grows with the corpus; a very large deployment would want a persistent sparse index instead.
 
 ---
 
@@ -97,6 +97,19 @@ Measured on five generated contracts with `chunk_size: 800`, **before** the chun
 The embedding model's real token limit governs chunk size. `all-MiniLM-L6-v2` encodes **256 tokens**; an earlier version of this project targeted 800 "tokens" estimated as `len(text) // 4`, which meant **40% of every corpus was silently truncated** — stored in ChromaDB, never embedded, therefore unretrievable. Fixing it improved `flat` on CUAD from 26.3% to 31.7%.
 
 Chunk sizes are now measured with the embedder's own tokenizer (`legal_rag/ingest/tokens.py`), capped at the model's `max_seq_length`, and oversized paragraphs split by sentence then by word so no clause can exceed the limit.
+
+## Sample documents
+
+`samples/` holds five synthetic contracts (NDA, MSA, lease, SaaS and employment agreements) used for the synthetic-corpus results and for trying the app:
+
+```bash
+legal-rag ingest-dir samples --matter demo
+legal-rag query "What is the liability cap for Module A?" --matter demo
+```
+
+## Web UI safety
+
+`legal-rag serve` binds to `127.0.0.1` by default. Uploads are capped (`LEGAL_RAG_MAX_UPLOAD_MB`, default 50) and stripped of any directory components; ingest errors are logged locally instead of echoed to the browser; `top_k` is validated (1-50); wiping every matter requires an explicit `{"all": true}`; and state-changing requests carrying another site's `Origin` header are refused, so a web page open in the same browser cannot upload to or clear your local store. Every request must also carry a trusted `Host` (`localhost`, `127.0.0.1`, `[::1]`, the `--host` you bind, or names in `LEGAL_RAG_ALLOWED_HOSTS`, comma-separated), which blocks DNS-rebinding pages. If you bind `0.0.0.0` to reach the UI from another machine, list the name you will browse to in `LEGAL_RAG_ALLOWED_HOSTS`.
 
 ## Grounding
 

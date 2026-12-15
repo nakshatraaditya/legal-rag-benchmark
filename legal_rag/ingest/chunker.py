@@ -11,9 +11,10 @@ Each chunk carries source metadata (file, section title, chunk index).
 from __future__ import annotations
 
 import re
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 from .tokens import approximate_tokens
 
