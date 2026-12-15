@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "legal-rag"
 version = "0.2.0"
 description = "Offline RAG for confidential legal documents, with five benchmarked retrieval backends"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 dependencies = [
     "mempalace>=3.0.0",
     "pdfplumber>=0.10.0",
@@ -46,7 +46,7 @@ filterwarnings = ["ignore::DeprecationWarning"]
 
 [tool.ruff]
 line-length = 100
-target-version = "py39"
+target-version = "py310"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM"]

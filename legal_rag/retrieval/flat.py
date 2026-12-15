@@ -99,6 +99,9 @@ class FlatRetriever(KnowledgeGraphStubs):
         where = {"matter_key": matter_key} if matter_key else None
         return self.query_raw(self.embedder.embed_query(query), top_k, where)
 
+    def count(self) -> int:
+        return self._collection.count()
+
     def fetch(self, where: dict | None = None) -> tuple[list[str], list[str], list[dict]]:
         """Return (ids, documents, metadatas) for the matching corpus."""
         got = self._collection.get(where=where, include=["documents", "metadatas"])

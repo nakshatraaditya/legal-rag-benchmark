@@ -127,18 +127,36 @@ def tokenize(text: str | None) -> list[str]:
     return re.findall(r"[a-z0-9]+", (text or "").lower())
 
 
+class BM25Index:
+    """A BM25 index over a fixed set of chunks, reusable across queries.
+
+    Building the index tokenizes every document, which is the expensive part;
+    scoring a query against a built index is cheap.
+    """
+
+    def __init__(self, ids: list[str], docs: list[str]):
+        self.ids = list(ids)
+        self.docs = list(docs)
+        self._bm25 = None
+        if self.docs:
+            from rank_bm25 import BM25Okapi
+
+            self._bm25 = BM25Okapi([tokenize(d) for d in self.docs])
+
+    def ranks(self, query: str) -> dict[str, int]:
+        """Rank documents by BM25, keeping only non-zero scores. 1-based ranks."""
+        if self._bm25 is None:
+            return {}
+        scores = self._bm25.get_scores(tokenize(query))
+        # Break ties on document text: ids are random per ingest, and row order
+        # varies by store, so neither is stable across two builds of one corpus.
+        order = sorted(range(len(self.docs)), key=lambda i: (-scores[i], self.docs[i]))
+        return {self.ids[i]: rank for rank, i in enumerate(order, 1) if scores[i] > 0}
+
+
 def bm25_ranks(ids: list[str], docs: list[str], query: str) -> dict[str, int]:
     """Rank documents by BM25, keeping only non-zero scores. 1-based ranks."""
-    if not docs:
-        return {}
-    from rank_bm25 import BM25Okapi
-
-    bm25 = BM25Okapi([tokenize(d) for d in docs])
-    scores = bm25.get_scores(tokenize(query))
-    # Break ties on document text: ids are random per ingest, and row order
-    # varies by store, so neither is stable across two builds of one corpus.
-    order = sorted(range(len(docs)), key=lambda i: (-scores[i], docs[i]))
-    return {ids[i]: rank for rank, i in enumerate(order, 1) if scores[i] > 0}
+    return BM25Index(ids, docs).ranks(query)
 
 
 def rrf_fuse(*rank_maps: dict[str, int], k: int = RRF_K) -> dict[str, float]:
@@ -161,9 +179,9 @@ def cosine_lookup(collection: Any, query_embedding: list[float], ids: list[str])
     if got_ids is None or embeddings is None:
         return {}
     out: dict[str, float] = {}
-    for chunk_id, embedding in zip(got_ids, embeddings):
+    for chunk_id, embedding in zip(got_ids, embeddings, strict=True):
         if embedding is not None and len(embedding):
-            out[chunk_id] = float(sum(a * b for a, b in zip(query_embedding, embedding)))
+            out[chunk_id] = float(sum(a * b for a, b in zip(query_embedding, embedding, strict=True)))
     return out
 
 
