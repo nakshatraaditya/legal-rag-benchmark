@@ -109,7 +109,7 @@ legal-rag query "What is the liability cap for Module A?" --matter demo
 
 ## Web UI safety
 
-`legal-rag serve` binds to `127.0.0.1` by default. Uploads are capped (`LEGAL_RAG_MAX_UPLOAD_MB`, default 50) and stripped of any directory components; ingest errors are logged locally instead of echoed to the browser; `top_k` is validated (1-50); wiping every matter requires an explicit `{"all": true}`; and state-changing requests carrying another site's `Origin` header are refused, so a web page open in the same browser cannot upload to or clear your local store.
+`legal-rag serve` binds to `127.0.0.1` by default. Uploads are capped (`LEGAL_RAG_MAX_UPLOAD_MB`, default 50) and stripped of any directory components; ingest errors are logged locally instead of echoed to the browser; `top_k` is validated (1-50); wiping every matter requires an explicit `{"all": true}`; and state-changing requests carrying another site's `Origin` header are refused, so a web page open in the same browser cannot upload to or clear your local store. Every request must also carry a trusted `Host` (`localhost`, `127.0.0.1`, `[::1]`, the `--host` you bind, or names in `LEGAL_RAG_ALLOWED_HOSTS`, comma-separated), which blocks DNS-rebinding pages. If you bind `0.0.0.0` to reach the UI from another machine, list the name you will browse to in `LEGAL_RAG_ALLOWED_HOSTS`.
 
 ## Grounding
 

@@ -9,6 +9,7 @@ import contextlib
 import logging
 import os
 import tempfile
+from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
@@ -23,6 +24,26 @@ ALLOWED_SUFFIXES = (".pdf", ".docx", ".txt")
 MAX_UPLOAD_BYTES = int(os.getenv("LEGAL_RAG_MAX_UPLOAD_MB", "50")) * 1024 * 1024
 MAX_TOP_K = 50
 _CHUNK = 1024 * 1024
+LOCAL_HOSTS = frozenset({"localhost", "127.0.0.1", "::1"})
+_WILDCARD_BINDS = frozenset({"", "0.0.0.0", "::"})
+
+
+def _hostname(host_header: str | None) -> str | None:
+    """Hostname part of a Host header, lower-cased, without port or brackets."""
+    if not host_header:
+        return None
+    try:
+        return urlsplit(f"//{host_header}").hostname
+    except ValueError:
+        return None
+
+
+def trusted_hosts(extra: Iterable[str] = ()) -> frozenset[str]:
+    """Loopback names, plus ``extra`` and ``LEGAL_RAG_ALLOWED_HOSTS`` (comma-separated)."""
+    names = set(LOCAL_HOSTS)
+    names.update(extra)
+    names.update(os.getenv("LEGAL_RAG_ALLOWED_HOSTS", "").split(","))
+    return frozenset(n.strip().strip("[]").lower() for n in names if n.strip() not in _WILDCARD_BINDS)
 
 
 def _parse_top_k(value: Any) -> int | None:
@@ -37,20 +58,31 @@ def _parse_top_k(value: Any) -> int | None:
     return top_k
 
 
-def create_app(config_path: str | Path | None = None) -> FastAPI:
+def create_app(
+    config_path: str | Path | None = None, allowed_hosts: Iterable[str] = ()
+) -> FastAPI:
+    """Build the app. ``allowed_hosts`` adds names to the loopback Host allowlist."""
     if config_path:
         os.environ["LEGAL_RAG_CONFIG"] = str(config_path)
 
     app = FastAPI(title="Legal RAG", docs_url=None, redoc_url=None)
+    hosts = trusted_hosts(allowed_hosts)
 
     @app.middleware("http")
     async def same_origin_writes(request: Request, call_next):
-        """Refuse state-changing requests sent from another website.
+        """Refuse requests from other websites.
 
-        The server listens on localhost, but any page open in the user's browser
-        can still POST to it (a multipart upload needs no CORS preflight). A
-        browser always sends Origin on such requests, so a mismatch is rejected.
+        1. Host must be a trusted name. Otherwise a DNS-rebinding page
+           (attacker.example re-resolved to 127.0.0.1) would be same-origin
+           with this server: its Origin and Host would match, and it could read
+           and change the user's documents. Checked on every method, since GETs
+           return private data.
+        2. State-changing requests must come from this origin. Any page open
+           in the user's browser can POST here (a multipart upload needs no
+           CORS preflight), and browsers always send Origin on such requests.
         """
+        if _hostname(request.headers.get("host")) not in hosts:
+            return JSONResponse({"detail": "untrusted Host header"}, status_code=400)
         if request.method not in ("GET", "HEAD", "OPTIONS"):
             origin = request.headers.get("origin")
             if origin and urlsplit(origin).netloc != request.headers.get("host"):

@@ -5,9 +5,12 @@ one ``min_score`` threshold works across every backend. The raw fusion value is
 kept in ``rrf`` for debugging.
 
 The BM25 index for each matter is built once and cached. It is rebuilt when
-this retriever ingests or deletes chunks, or when the collection's size
-changes (another process wrote to the same store). Before the cache, every
-query re-tokenized the whole matter, so search cost grew with corpus size.
+this retriever ingests or deletes chunks, or when the set of chunk IDs under
+the filter changes (another process wrote to the same store). Chunk IDs are
+random UUIDs that are never reused or updated in place, so the ID set is a
+complete change fingerprint: a delete followed by an add of the same number
+of chunks still changes it. Checking it costs one IDs-only read per query,
+far cheaper than re-tokenizing the whole matter as every query did before.
 """
 from __future__ import annotations
 
@@ -44,11 +47,12 @@ class HybridRetriever(KnowledgeGraphStubs):
         self._bm25_cache.clear()
 
     def _bm25_for(self, where: dict | None) -> tuple[BM25Index, list[dict]]:
-        key = (repr(sorted((where or {}).items())), self.dense.count())
+        fingerprint = hash(frozenset(self.dense.fetch_ids(where)))
+        key = (repr(sorted((where or {}).items())), fingerprint)
         cached = self._bm25_cache.get(key)
         if cached is None:
             ids, docs, metas = self.dense.fetch(where)
-            # Drop stale entries for this filter (the collection size changed).
+            # Drop stale entries for this filter (its chunk set changed).
             self._bm25_cache = {k: v for k, v in self._bm25_cache.items() if k[0] != key[0]}
             cached = (BM25Index(ids, docs), metas)
             self._bm25_cache[key] = cached

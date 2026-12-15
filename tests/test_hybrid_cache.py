@@ -47,3 +47,20 @@ def test_cached_ranks_match_uncached(chunks):
     index = base.BM25Index(ids, docs)
     for q in ["rent payable", "liability cap", "module b analytics", "nothing matches xyz"]:
         assert index.ranks(q) == base.bm25_ranks(ids, docs, q)
+
+
+def test_same_size_change_from_another_process_invalidates_the_cache(tmp_path, chunks):
+    """Another writer replaces one chunk with another: the count is unchanged,
+    but the cached BM25 index must still be rebuilt."""
+    reader = _make(tmp_path)
+    reader.ingest_chunks(chunks[:2], matter="Acme")
+    reader.search("anything", top_k=3, matter="Acme")  # warm the cache
+
+    writer = _make(tmp_path)  # stands in for a second process on the same store
+    writer.clear_matter("Acme")
+    writer.ingest_chunks([chunks[0], chunks[2]], matter="Acme")
+    assert reader.dense.count() == 2
+
+    expected = {c["text"] for c in (chunks[0], chunks[2])}
+    index, _ = reader._bm25_for({"matter_key": "acme"})
+    assert set(index.docs) == expected

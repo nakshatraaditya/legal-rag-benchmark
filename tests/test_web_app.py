@@ -60,7 +60,7 @@ def app_and_rag(monkeypatch):
     from legal_rag.web import app as web
 
     monkeypatch.setattr(web, "MAX_UPLOAD_BYTES", 1024)
-    client = TestClient(web.create_app())
+    client = TestClient(web.create_app(allowed_hosts=["testserver"]))
     return client, holder["rag"]
 
 
@@ -114,3 +114,26 @@ def test_cross_origin_writes_refused(app_and_rag):
     assert rag.palace.cleared == []
     same = client.post("/api/clear", json={"all": True}, headers={"Origin": "http://testserver"})
     assert same.status_code == 200
+
+
+def test_dns_rebinding_host_refused(app_and_rag):
+    """A rebinding page has matching Origin and Host, both attacker-controlled."""
+    client, rag = app_and_rag
+    evil = {"Host": "attacker.example:8000", "Origin": "http://attacker.example:8000"}
+    assert client.post("/api/clear", json={"all": True}, headers=evil).status_code == 400
+    assert client.get("/api/status", headers={"Host": "attacker.example"}).status_code == 400
+    assert rag.palace.cleared == []
+
+
+def test_loopback_hosts_accepted(app_and_rag):
+    client, _ = app_and_rag
+    for host in ("localhost:8000", "127.0.0.1:8000", "[::1]:8000", "LOCALHOST"):
+        assert client.get("/api/status", headers={"Host": host}).status_code == 200, host
+
+
+def test_allowed_hosts_env(monkeypatch):
+    from legal_rag.web.app import trusted_hosts
+
+    monkeypatch.setenv("LEGAL_RAG_ALLOWED_HOSTS", "nas.lan, Box.Local")
+    assert {"nas.lan", "box.local", "localhost"} <= trusted_hosts()
+    assert "0.0.0.0" not in trusted_hosts(["0.0.0.0"])
