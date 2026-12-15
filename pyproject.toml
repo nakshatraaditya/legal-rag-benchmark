@@ -41,6 +41,9 @@ include = ["legal_rag*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# Tests import the in-repo package without installing it (CI installs only
+# the lightweight dependencies the suite needs).
+pythonpath = ["."]
 addopts = "-q"
 filterwarnings = ["ignore::DeprecationWarning"]
 

@@ -23,7 +23,7 @@ jobs:
       - name: Install
         run: |
           python -m pip install --upgrade pip
-          pip install chromadb rank-bm25 pyyaml pytest ruff fastapi httpx python-multipart
+          pip install chromadb rank-bm25 pyyaml pytest "ruff==0.17.7" fastapi httpx python-multipart
 
       - name: Lint
         run: ruff check legal_rag eval tests
