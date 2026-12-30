@@ -70,6 +70,29 @@ def load_questions(path=None):
     return [json.loads(ln) for ln in p.read_text().splitlines() if ln.strip()]
 
 
+def summarise_retrieval(rows, backend, k):
+    """Hit-rate and MRR over the questions that carry a gold label."""
+    hits = sum(r["hit"] for r in rows)
+    hit_ci = wilson_ci(hits, len(rows))
+    mrr_ci = bootstrap_ci([(1 / r["rank"]) if r["rank"] else 0.0 for r in rows])
+    return {
+        "backend": backend, "top_k": k, "n": len(rows), "retrieval_only": True,
+        "hit_rate": hit_ci.point, "mrr": mrr_ci.point,
+        "hit_rate_ci": [hit_ci.low, hit_ci.high], "mrr_ci": [mrr_ci.low, mrr_ci.high],
+        "rows": rows,
+    }
+
+
+def report_retrieval(rows, backend, k, label):
+    summary = summarise_retrieval(rows, backend, k)
+    out = EVAL_DIR / f"results_{label}.json"
+    out.write_text(json.dumps(summary, indent=2) + "\n")
+    hits = sum(r["hit"] for r in rows)
+    print(f"  Retrieval hit-rate@{k} : {wilson_ci(hits, len(rows))}  ({hits}/{len(rows)})")
+    print(f"  Retrieval MRR        : {summary['mrr']:.3f}")
+    print(f"  Wrote {out.name}\n")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--top-k", type=int, default=None)
@@ -77,6 +100,8 @@ def main():
     ap.add_argument("--label", default=None)
     ap.add_argument("--backend", default=None)
     ap.add_argument("--questions", default=None)
+    ap.add_argument("--retrieval-only", action="store_true",
+                    help="score retrieval without calling an LLM")
     args = ap.parse_args()
 
     from legal_rag.retrieval.retriever import LegalRAG
@@ -96,6 +121,11 @@ def main():
         t0 = time.time()
         hits = rag.palace.search(q["question"], top_k=k, matter=q["matter"])
         rank = retrieval_rank(hits, q["gold_contains"], k)
+        if args.retrieval_only:
+            if rank is not None:  # traps have no gold label, so nothing to score
+                rows.append({"id": q["id"], "type": q["type"], "question": q["question"],
+                             "rank": rank, "hit": rank != 0})
+            continue
         res = rag.query(q["question"], matter=q["matter"])
         answer = res.get("answer", "")
         latency = time.time() - t0
@@ -116,6 +146,10 @@ def main():
         mark = "OK " if (correct or judged) else "XX "
         rank_str = "-" if rank is None else ("miss" if rank == 0 else f"#{rank}")
         print(f"  {mark}[{q['id']:<18}] retr={rank_str:<5} {q['question'][:52]}")
+
+    if args.retrieval_only:
+        report_retrieval(rows, backend, k, label)
+        return
 
     extractive = [r for r in rows if r["type"] == "extractive"]
     negatives = [r for r in rows if r["type"] == "negative"]

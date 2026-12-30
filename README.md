@@ -4,7 +4,7 @@
 
 Ask questions about confidential legal documents (NDAs, contracts, agreements) without uploading them to any cloud service. Retrieval runs on a swappable backend and any local LLM of your choice.
 
-The more interesting half of this project is the evaluation: five retrieval backends measured against 408 real, lawyer-annotated contracts, with confidence intervals and paired significance tests. Most of the headline results are **negative**, and they are reported as such.
+The more interesting half of this project is the evaluation: retrieval backends compared on 60 real, lawyer-annotated contracts (7,023 chunks, 262 scored questions) from the CUAD dataset, with confidence intervals and paired significance tests. Most of the headline results are **negative**, and they are reported as such.
 
 ---
 
@@ -20,7 +20,7 @@ Set `retrieval.backend` in `config/config.yaml`:
 | `hybrid` | Dense + BM25 fused with Reciprocal Rank Fusion |
 | `rerank` | Dense shortlist rescored by a cross-encoder |
 | `langchain` | LangChain's `Chroma` vector store with `HuggingFaceEmbeddings`, out of the box |
-| `palace` | [MemPalace](https://github.com/Mascaraneous/Memory-palace-for-ai-by-mila-jovovic) topic rooms + knowledge graph |
+| `palace` | [MemPalace](https://github.com/MemPalace/mempalace) topic rooms + knowledge graph |
 
 Every backend returns the same hit shape and reports **cosine similarity** as `score`, so one `min_score` threshold and one eval harness work across all five. `tests/test_retriever_contract.py` runs every backend through the same parametrized suite, so a backend that returns a raw distance, or forgets to scope by matter, fails immediately.
 
@@ -30,20 +30,20 @@ Each backend writes to its own ChromaDB collection, so **re-ingest after switchi
 
 ## Benchmark: CUAD
 
-[CUAD](https://www.atticusprojectai.org/cuad) is 408 real commercial contracts with ~13k clause annotations from lawyers, each carrying an exact character span. `eval/build_cuad.py` samples contracts, writes a natural question per clause category, and takes gold labels straight from the expert spans — so labels cannot be fitted to whatever the retriever happens to return. Half of CUAD's rows have *no* answer because the clause is genuinely absent, supplying hundreds of real hallucination traps.
+[CUAD](https://www.atticusprojectai.org/cuad) is 510 real commercial contracts with ~13k clause annotations from lawyers, each carrying an exact character span. `eval/build_cuad.py` samples 60 contracts from its 408-contract training split, writes a natural question per clause category, and takes gold labels straight from the expert spans — so labels cannot be fitted to whatever the retriever happens to return. Half of CUAD's rows have *no* answer because the clause is genuinely absent, supplying hundreds of real hallucination traps.
 
 ```bash
 pip install -e ".[eval]"
 python eval/build_cuad.py --contracts 60 --seed 0
 legal-rag ingest-dir eval/corpus_cuad --matter cuad
-python -m eval.run_eval --questions eval/questions_cuad.jsonl --label flat_cuad
+python -m eval.run_eval --questions eval/questions_cuad.jsonl --label flat_cuad --retrieval-only
 ```
 
 Default build: 60 contracts, 7,023 chunks, 382 questions (262 extractive, 120 traps) across all 41 categories. Every question targets one shared matter, so retrieval must find the right clause in the right contract out of the whole corpus.
 
 ### Retrieval results
 
-262 gold questions, `top_k=7`, 95% Wilson intervals. Comparisons use exact McNemar, since every backend answers the same questions.
+262 gold labels over 236 distinct questions (a contract can have several labelled spans for one clause type), `top_k=7`, 95% Wilson intervals. Comparisons use exact McNemar, since every backend answers the same questions.
 
 | Configuration | hit@7 | MRR@7 |
 |---|---|---|
@@ -55,9 +55,13 @@ Default build: 60 contracts, 7,023 chunks, 382 questions (262 extractive, 120 tr
 | BGE-base embeddings | 27.9% [22.8%, 33.6%] | 0.135 |
 | hybrid (RRF) | 26.7% [21.7%, 32.4%] | 0.134 |
 
+Per-question results for `flat`, `langchain` and `hybrid` are saved in `eval/results_*_cuad.json`, and `tests/test_retrieval_only.py` checks them against this table. They come from a December 2026 re-run that used the ONNX build of the same MiniLM model and matched the original figures. The BGE, cross-encoder and document-routing rows are from the original run only: their per-question results were not saved, and the document-routing code is not in this repo.
+
+`palace` has not been measured on CUAD, only on the synthetic corpus below.
+
 ### What this measured
 
-**Four alternatives to plain dense search failed to beat it.** RRF hybrid is *significantly worse* (p=0.029). MS-MARCO reranking is worse. BGE with its matched reranker ties at ~200× the query latency. Two-stage document routing ties. On this corpus, retrieval architecture is not the lever — every variation redistributes the same similarity signal.
+**Four alternatives to plain dense search failed to beat it.** RRF hybrid is worse (p=0.029, not corrected for making several comparisons, so treat it as suggestive). MS-MARCO reranking is worse. BGE with its matched reranker ties at ~200× the query latency. Two-stage document routing ties. On this corpus, retrieval architecture is not the lever — every variation redistributes the same similarity signal.
 
 **LangChain's stock retriever is identical to the hand-built dense backend.** Not similar — paired McNemar found **zero discordant questions out of 262**. The custom dense code buys nothing over the framework default.
 
@@ -241,7 +245,7 @@ Options for `ingest` / `query`: `--matter <name>`, `--config <path>`
 ```
 
 **Key properties:**
-- Zero network calls after setup — embeddings, retrieval, and generation all local
+- Embeddings, retrieval, and generation all run locally; document text is never uploaded. Hugging Face libraries may still check for model updates at start-up, so set `HF_HUB_OFFLINE=1` after the first run for no network calls at all
 - Retrieval scoped to the queried matter, swappable between five benchmarked backends
 - Citations in every answer (file + section)
 - Confidentiality by design: no API keys, no telemetry, no cloud
@@ -250,7 +254,7 @@ Options for `ingest` / `query`: `--matter <name>`, `--config <path>`
 
 ## Requirements
 
-- Python 3.9+
+- Python 3.10+
 - One of: Ollama, LM Studio, Jan, LlamaCpp (for LLM inference)
 - ~500MB disk for the sentence-transformers model (downloaded once, then offline)
 - No GPU required

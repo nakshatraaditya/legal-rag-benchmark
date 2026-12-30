@@ -39,6 +39,9 @@ legal-rag = "legal_rag.cli.main:cli"
 where = ["."]
 include = ["legal_rag*"]
 
+[tool.setuptools.package-data]
+"legal_rag.web" = ["templates/*.html"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 # Tests import the in-repo package without installing it (CI installs only

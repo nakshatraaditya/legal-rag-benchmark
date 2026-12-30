@@ -17,7 +17,7 @@ def _get_rag(config: str | None = None):
 
 
 @click.group()
-@click.version_option("0.1.0", prog_name="legal-rag")
+@click.version_option("0.2.0", prog_name="legal-rag")
 def cli():
     """Legal RAG — offline document retrieval for confidential legal files."""
     pass
