@@ -30,7 +30,11 @@ def test_summary_counts_hits_and_mrr():
 def test_saved_cuad_results_are_consistent(label, hits):
     data = load(label)
     assert (sum(r["hit"] for r in data["rows"]), data["n"]) == (hits, 262)
-    assert summarise_retrieval(data["rows"], data["backend"], data["top_k"]) == data
+    fresh = summarise_retrieval(data["rows"], data["backend"], data["top_k"])
+    assert fresh.keys() == data.keys()
+    # Approximate: sum() of floats differs in the last digit before Python 3.12.
+    for key in ("hit_rate", "mrr", "hit_rate_ci", "mrr_ci"):
+        assert fresh[key] == pytest.approx(data[key])
 
 
 def test_published_p_value():
