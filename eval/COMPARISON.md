@@ -1,39 +1,255 @@
-# Retrieval evaluation: langchain vs meta
+# Retrieval evaluation: flat_cuad vs hybrid_cuad
 
-Dataset: 42 labelled questions over 4 contracts (40 extractive + 2 hallucination traps). top_k=7.
+Dataset: 262 labelled questions. top_k=7.
 
-| Metric | langchain | meta | Delta |
+| Metric | flat_cuad | hybrid_cuad | Delta |
 |---|---|---|---|
-| Retrieval hit-rate | 95.0% | 97.5% | +2.5 pts |
-| Retrieval MRR | 0.876 | 0.895 | +0.019 |
-| Answer accuracy | 95.0% | 97.5% | +2.5 pts |
-| Hallucination avoidance | 100.0% | 100.0% | +0.0 pts |
-| Median latency (s) | 5.69s | 7.85s | +2.16s |
+| Retrieval hit-rate | 31.7% | 26.7% | -5.0 pts |
+| Retrieval MRR | 0.146 | 0.134 | -0.012 |
 
-**Relative hit-rate change (meta vs langchain): +2.6%**
+**Relative hit-rate change (hybrid_cuad vs flat_cuad): -15.7%**
 
-Paired McNemar on answer accuracy: p = 1.0000 (NOT significant at 0.05), difference +2.4% [+0.0%, +7.1%] over 42 shared questions.
+Paired McNemar on retrieval hits: p = 0.0294 (significant at 0.05), difference -5.0% [-9.2%, -0.8%] over 262 shared questions.
 
-## Where the backends differed (7 questions)
+## Where the backends differed (80 questions)
 
-- `employment_test_01` — Who is the employer?
-  - langchain: correct=True, rank=1
-  - meta: correct=True, rank=3
-- `employment_test_04` — When does the employment start?
-  - langchain: correct=True, rank=1
-  - meta: correct=True, rank=2
-- `lease_test_01` — Who is the landlord?
-  - langchain: correct=True, rank=2
-  - meta: correct=True, rank=1
-- `lease_test_02` — Who is the tenant?
-  - langchain: correct=True, rank=3
-  - meta: correct=True, rank=1
-- `lease_test_03` — What is the address of the premises?
-  - langchain: correct=True, rank=2
-  - meta: correct=True, rank=1
-- `lease_test_04` — When does the lease commence?
-  - langchain: correct=True, rank=5
-  - meta: correct=True, rank=4
-- `lease_test_05` — What is the term of the lease?
-  - langchain: correct=False, rank=0
-  - meta: correct=True, rank=5
+- `cuad_ReedsInc_20191113_10_Q_EX_10_4_11888303__IpOwnershipAssignment` — In the Reedsinc 20191113 10-Q Ex-10.4 11888303 Ex-10.4 Development Agreement agreement, who owns intellectual property created under this contract?
+  - flat_cuad: hit=True, rank=1
+  - hybrid_cuad: hit=True, rank=7
+- `cuad_IpassInc_20181203_8_K_EX_99_1_11445874_E_LicenseGrant` — In the Ipassinc 20181203 8-K Ex-99.1 11445874 Ex-99.1 Reseller Agreement agreement, what license is granted?
+  - flat_cuad: hit=True, rank=5
+  - hybrid_cuad: hit=True, rank=2
+- `cuad_ExactSciencesCorp_20180822_8_K_EX_10_1_1_NonTransferableLicense` — In the Exactsciencescorp 20180822 8-K Ex-10.1 11331629 Ex-10.1 Promotion Agreement agreement, is the license transferable to a third party?
+  - flat_cuad: hit=True, rank=3
+  - hybrid_cuad: hit=True, rank=1
+- `cuad_BLUEFLYINC_03_27_2002_EX_10_27_e_busines_UncappedLiability` — In the Blueflyinc agreement, is any liability uncapped?
+  - flat_cuad: hit=True, rank=6
+  - hybrid_cuad: hit=True, rank=1
+- `cuad_SPARKLINGSPRINGWATERHOLDINGSLTD_07_03_20_DocumentName` — In the Sparklingspringwaterholdingsltd agreement, what is the name of this contract?
+  - flat_cuad: hit=True, rank=3
+  - hybrid_cuad: hit=True, rank=7
+- `cuad_FTENETWORKS_INC_02_18_2016_EX_99_4_STRAT_RenewalTerm` — In the Ftenetworks,Inc agreement, what is the renewal term?
+  - flat_cuad: hit=True, rank=6
+  - hybrid_cuad: hit=False, rank=0
+- `cuad_IdeanomicsInc_20160330_10_K_EX_10_26_951_AntiAssignment` — In the Ideanomicsinc 20160330 10-K Ex-10.26 9512211 Ex-10.26 Content License Agreement agreement, is consent or notice required before the contract is assigned?
+  - flat_cuad: hit=True, rank=1
+  - hybrid_cuad: hit=True, rank=4
+- `cuad_BloomEnergyCorp_20180321_DRSA_on_S_1_EX__ExpirationDate` — In the Bloomenergycorp 20180321 Drsa (On S-1) Ex-10 11240356 Ex-10 Maintenance Agreement agreement, when does the initial term expire?
+  - flat_cuad: hit=True, rank=1
+  - hybrid_cuad: hit=False, rank=0
+- `cuad_NeoformaInc_19991202_S_1A_EX_10_26_52245_NoticePeriodToTerminateRenewal` — In the Neoformainc 19991202 S-1A Ex-10.26 5224521 Ex-10.26 Co-Branding Agreement agreement, what notice is required to terminate the renewal?
+  - flat_cuad: hit=True, rank=1
+  - hybrid_cuad: hit=True, rank=4
+- `cuad_KINGPHARMACEUTICALSINC_08_09_2006_EX_10__MinimumCommitment` — In the Kingpharmaceuticalsinc agreement, what minimum commitment or minimum order applies?
+  - flat_cuad: hit=False, rank=0
+  - hybrid_cuad: hit=True, rank=2
+- `cuad_EhaveInc_20190515_20_F_EX_4_44_11678816__Exclusivity` — In the Ehaveinc 20190515 20-F Ex-4.44 11678816 Ex-4.44 License Agreement  Reseller Agreement agreement, what exclusive dealing commitment applies?
+  - flat_cuad: hit=True, rank=2
+  - hybrid_cuad: hit=True, rank=3
+- `cuad_ExactSciencesCorp_20180822_8_K_EX_10_1_1_AuditRights` — In the Exactsciencescorp 20180822 8-K Ex-10.1 11331629 Ex-10.1 Promotion Agreement agreement, what audit rights does a party have over the counterparty's records?
+  - flat_cuad: hit=True, rank=7
+  - hybrid_cuad: hit=False, rank=0
+- `cuad_ExactSciencesCorp_20180822_8_K_EX_10_1_1_Insurance` — In the Exactsciencescorp 20180822 8-K Ex-10.1 11331629 Ex-10.1 Promotion Agreement agreement, what insurance must be maintained?
+  - flat_cuad: hit=True, rank=7
+  - hybrid_cuad: hit=True, rank=5
+- `cuad_UnionDentalHoldingsInc_20050204_8_KA_EX__ExpirationDate` — In the Uniondentalholdingsinc 20050204 8-Ka Ex-10 3345577 Ex-10 Affiliate Agreement agreement, when does the initial term expire?
+  - flat_cuad: hit=True, rank=5
+  - hybrid_cuad: hit=True, rank=6
+- `cuad_VertexEnergyInc_20200113_8_K_EX_10_1_119_EffectiveDate` — In the Vertexenergyinc 20200113 8-K Ex-10.1 11943624 Ex-10.1 Marketing Agreement agreement, what is the effective date?
+  - flat_cuad: hit=False, rank=0
+  - hybrid_cuad: hit=True, rank=5
+- `cuad_SightLife_Surgical_Inc_STRATEGIC_SALES_M_IpOwnershipAssignment` — In the Sightlife Surgical, Inc. - Strategic Sales   Marketing Agreement agreement, who owns intellectual property created under this contract?
+  - flat_cuad: hit=True, rank=3
+  - hybrid_cuad: hit=True, rank=4
+- `cuad_EhaveInc_20190515_20_F_EX_4_44_11678816__AuditRights` — In the Ehaveinc 20190515 20-F Ex-4.44 11678816 Ex-4.44 License Agreement  Reseller Agreement agreement, what audit rights does a party have over the counterparty's records?
+  - flat_cuad: hit=True, rank=3
+  - hybrid_cuad: hit=False, rank=0
+- `cuad_SPARKLINGSPRINGWATERHOLDINGSLTD_07_03_20_WarrantyDuration` — In the Sparklingspringwaterholdingsltd agreement, how long does the warranty last?
+  - flat_cuad: hit=True, rank=7
+  - hybrid_cuad: hit=True, rank=5
+- `cuad_ExactSciencesCorp_20180822_8_K_EX_10_1_1_RofrRofoRofn` — In the Exactsciencescorp 20180822 8-K Ex-10.1 11331629 Ex-10.1 Promotion Agreement agreement, is there a right of first refusal, offer, or negotiation?
+  - flat_cuad: hit=True, rank=4
+  - hybrid_cuad: hit=True, rank=5
+- `cuad_VERTICALNETINC_04_01_2002_EX_10_19_MAINT_ExpirationDate` — In the Verticalnetinc agreement, when does the initial term expire?
+  - flat_cuad: hit=True, rank=3
+  - hybrid_cuad: hit=True, rank=1
+- `cuad_CytodynInc_20200109_10_Q_EX_10_5_1194163_AntiAssignment` — In the Cytodyninc 20200109 10-Q Ex-10.5 11941634 Ex-10.5 License Agreement agreement, is consent or notice required before the contract is assigned?
+  - flat_cuad: hit=True, rank=6
+  - hybrid_cuad: hit=False, rank=0
+- `cuad_MPLXLP_06_17_2015_EX_10_1_TRANSPORTATION_VolumeRestriction` — In the Mplxlp agreement, what volume restriction applies?
+  - flat_cuad: hit=True, rank=5
+  - hybrid_cuad: hit=True, rank=3
+- `cuad_FTENETWORKS_INC_02_18_2016_EX_99_4_STRAT_NoticePeriodToTerminateRenewal` — In the Ftenetworks,Inc agreement, what notice is required to terminate the renewal?
+  - flat_cuad: hit=True, rank=3
+  - hybrid_cuad: hit=False, rank=0
+- `cuad_SmartRxSystemsInc_20180914_1_A_EX1A_6_MA_RevenueProfitSharing` — In the Smartrxsystemsinc 20180914 1-A Ex1A-6 Mat Ctrct 11351705 Ex1A-6 Mat Ctrct Distributor Agreement agreement, what revenue or profit sharing applies?
+  - flat_cuad: hit=False, rank=0
+  - hybrid_cuad: hit=True, rank=7
+- `cuad_LECLANCHE_S_A_JOINT_DEVELOPMENT_AND_MARK_ExpirationDate` — In the Leclanché S.A. - Joint Development And Marketing Agreement agreement, when does the initial term expire?
+  - flat_cuad: hit=True, rank=2
+  - hybrid_cuad: hit=False, rank=0
+- `cuad_KINGPHARMACEUTICALSINC_08_09_2006_EX_10__RenewalTerm` — In the Kingpharmaceuticalsinc agreement, what is the renewal term?
+  - flat_cuad: hit=True, rank=5
+  - hybrid_cuad: hit=False, rank=0
+- `cuad_KIROMICBIOPHARMA_INC_04_08_2020_EX_10_28_EffectiveDate` — In the Kiromicbiopharma,Inc agreement, what is the effective date?
+  - flat_cuad: hit=False, rank=0
+  - hybrid_cuad: hit=True, rank=6
+- `cuad_AudibleInc_20001113_10_Q_EX_10_32_259958_RevenueProfitSharing` — In the Audibleinc 20001113 10-Q Ex-10.32 2599586 Ex-10.32 Co-Branding Agreement  Marketing Agreement  Investment Distribution Agreement agreement, what revenue or profit sharing applies?
+  - flat_cuad: hit=True, rank=6
+  - hybrid_cuad: hit=False, rank=0
+- `cuad_LegacyEducationAllianceInc_20200330_10_K_UncappedLiability` — In the Legacyeducationallianceinc 20200330 10-K Ex-10.18 12090678 Ex-10.18 Development Agreement agreement, is any liability uncapped?
+  - flat_cuad: hit=True, rank=1
+  - hybrid_cuad: hit=True, rank=2
+- `cuad_SPARKLINGSPRINGWATERHOLDINGSLTD_07_03_20_AgreementDate` — In the Sparklingspringwaterholdingsltd agreement, what is the date of the agreement?
+  - flat_cuad: hit=True, rank=5
+  - hybrid_cuad: hit=False, rank=0
+- `cuad_DIVERSINETCORP_03_01_2012_EX_4_RESELLER__SourceCodeEscrow` — In the Diversinetcorp agreement, is source code required to be placed in escrow?
+  - flat_cuad: hit=True, rank=1
+  - hybrid_cuad: hit=True, rank=3
+- `cuad_Microgenics_Corporation_Collaborative_De_AuditRights` — In the Microgenics Corporation - Collaborative Development And Commercialization Agreement agreement, what audit rights does a party have over the counterparty's records?
+  - flat_cuad: hit=True, rank=4
+  - hybrid_cuad: hit=True, rank=1
+- `cuad_HYDRONTECHNOLOGIESINC_03_31_1997_EX_10_4_ExpirationDate` — In the Hydrontechnologiesinc agreement, when does the initial term expire?
+  - flat_cuad: hit=False, rank=0
+  - hybrid_cuad: hit=True, rank=7
+- `cuad_ADMA_BioManufacturing_LLC_Amendment_3_to_LiquidatedDamages` — In the Adma Biomanufacturing, Llc -  Amendment #3 To Manufacturing Agreement agreement, what liquidated damages apply?
+  - flat_cuad: hit=True, rank=3
+  - hybrid_cuad: hit=True, rank=4
+- `cuad_TcPipelinesLp_20160226_10_K_EX_99_12_945_VolumeRestriction` — In the Tcpipelineslp 20160226 10-K Ex-99.12 9454048 Ex-99.12 Transportation Agreement agreement, what volume restriction applies?
+  - flat_cuad: hit=True, rank=5
+  - hybrid_cuad: hit=False, rank=0
+- `cuad_CardlyticsInc_20180112_S_1_EX_10_16_1100_WarrantyDuration` — In the Cardlyticsinc 20180112 S-1 Ex-10.16 11002987 Ex-10.16 Maintenance Agreement4 agreement, how long does the warranty last?
+  - flat_cuad: hit=False, rank=0
+  - hybrid_cuad: hit=True, rank=3
+- `cuad_ReedsInc_20191113_10_Q_EX_10_4_11888303__CovenantNotToSue` — In the Reedsinc 20191113 10-Q Ex-10.4 11888303 Ex-10.4 Development Agreement agreement, is a party restricted from challenging the counterparty's intellectual property?
+  - flat_cuad: hit=False, rank=0
+  - hybrid_cuad: hit=True, rank=1
+- `cuad_LegacyEducationAllianceInc_20200330_10_K_CapOnLiability` — In the Legacyeducationallianceinc 20200330 10-K Ex-10.18 12090678 Ex-10.18 Development Agreement agreement, what is the cap on liability?
+  - flat_cuad: hit=True, rank=1
+  - hybrid_cuad: hit=True, rank=2
+- `cuad_UnionDentalHoldingsInc_20050204_8_KA_EX__Parties` — In the Uniondentalholdingsinc 20050204 8-Ka Ex-10 3345577 Ex-10 Affiliate Agreement agreement, who are the parties to this contract?
+  - flat_cuad: hit=True, rank=2
+  - hybrid_cuad: hit=True, rank=4
+- `cuad_ScansourceInc_20190822_10_K_EX_10_38_117_PostTerminationServices` — In the Scansourceinc 20190822 10-K Ex-10.38 11793958 Ex-10.38 Distributor Agreement1 agreement, what obligations survive termination?
+  - flat_cuad: hit=True, rank=2
+  - hybrid_cuad: hit=True, rank=7
+- `cuad_SightLife_Surgical_Inc_STRATEGIC_SALES_M_NonCompete` — In the Sightlife Surgical, Inc. - Strategic Sales   Marketing Agreement agreement, what non-compete restriction applies?
+  - flat_cuad: hit=True, rank=7
+  - hybrid_cuad: hit=True, rank=3
+- `cuad_LifewayFoodsInc_20160316_10_K_EX_10_24_9_AffiliateLicenseLicensee` — In the Lifewayfoodsinc 20160316 10-K Ex-10.24 9489766 Ex-10.24 Endorsement Agreement agreement, does the licensee's affiliates receive a license grant?
+  - flat_cuad: hit=True, rank=2
+  - hybrid_cuad: hit=True, rank=5
+- `cuad_LegacyEducationAllianceInc_20200330_10_K_Parties` — In the Legacyeducationallianceinc 20200330 10-K Ex-10.18 12090678 Ex-10.18 Development Agreement agreement, who are the parties to this contract?
+  - flat_cuad: hit=True, rank=2
+  - hybrid_cuad: hit=True, rank=6
+- `cuad_OAKTREECAPITALGROUP_LLC_03_02_2020_EX_10_TerminationForConvenience` — In the Oaktreecapitalgroup,Llc agreement, can a party terminate for convenience?
+  - flat_cuad: hit=True, rank=2
+  - hybrid_cuad: hit=False, rank=0
+- `cuad_VERICELCORP_08_06_2019_EX_10_10_SUPPLY_A_LicenseGrant` — In the Vericelcorp agreement, what license is granted?
+  - flat_cuad: hit=True, rank=6
+  - hybrid_cuad: hit=True, rank=2
+- `cuad_NETGEAR_INC_04_21_2003_EX_10_16_DISTRIBU_Exclusivity` — In the Netgear,Inc agreement, what exclusive dealing commitment applies?
+  - flat_cuad: hit=True, rank=4
+  - hybrid_cuad: hit=True, rank=3
+- `cuad_UnionDentalHoldingsInc_20050204_8_KA_EX__TerminationForConvenience` — In the Uniondentalholdingsinc 20050204 8-Ka Ex-10 3345577 Ex-10 Affiliate Agreement agreement, can a party terminate for convenience?
+  - flat_cuad: hit=True, rank=2
+  - hybrid_cuad: hit=True, rank=1
+- `cuad_LifewayFoodsInc_20160316_10_K_EX_10_24_9_EffectiveDate` — In the Lifewayfoodsinc 20160316 10-K Ex-10.24 9489766 Ex-10.24 Endorsement Agreement agreement, what is the effective date?
+  - flat_cuad: hit=True, rank=3
+  - hybrid_cuad: hit=True, rank=1
+- `cuad_ADMA_BioManufacturing_LLC_Amendment_3_to_CapOnLiability` — In the Adma Biomanufacturing, Llc -  Amendment #3 To Manufacturing Agreement agreement, what is the cap on liability?
+  - flat_cuad: hit=False, rank=0
+  - hybrid_cuad: hit=True, rank=5
+- `cuad_IGENEBIOTECHNOLOGYINC_05_13_2003_EX_1_JO_ThirdPartyBeneficiary` — In the Igenebiotechnologyinc agreement, is there a third party beneficiary?
+  - flat_cuad: hit=True, rank=3
+  - hybrid_cuad: hit=True, rank=1
+- `cuad_ADAPTIMMUNETHERAPEUTICSPLC_04_06_2017_EX_RofrRofoRofn` — In the Adaptimmunetherapeuticsplc agreement, is there a right of first refusal, offer, or negotiation?
+  - flat_cuad: hit=True, rank=2
+  - hybrid_cuad: hit=False, rank=0
+- `cuad_NeoformaInc_19991202_S_1A_EX_10_26_52245_PostTerminationServices` — In the Neoformainc 19991202 S-1A Ex-10.26 5224521 Ex-10.26 Co-Branding Agreement agreement, what obligations survive termination?
+  - flat_cuad: hit=True, rank=2
+  - hybrid_cuad: hit=False, rank=0
+- `cuad_CytodynInc_20200109_10_Q_EX_10_5_1194163_AuditRights` — In the Cytodyninc 20200109 10-Q Ex-10.5 11941634 Ex-10.5 License Agreement agreement, what audit rights does a party have over the counterparty's records?
+  - flat_cuad: hit=True, rank=5
+  - hybrid_cuad: hit=False, rank=0
+- `cuad_GluMobileInc_20070319_S_1A_EX_10_09_4366_RevenueProfitSharing` — In the Glumobileinc 20070319 S-1A Ex-10.09 436630 Ex-10.09 Content License Agreement2 agreement, what revenue or profit sharing applies?
+  - flat_cuad: hit=True, rank=6
+  - hybrid_cuad: hit=False, rank=0
+- `cuad_ScansourceInc_20190822_10_K_EX_10_38_117_WarrantyDuration` — In the Scansourceinc 20190822 10-K Ex-10.38 11793958 Ex-10.38 Distributor Agreement1 agreement, how long does the warranty last?
+  - flat_cuad: hit=True, rank=2
+  - hybrid_cuad: hit=True, rank=1
+- `cuad_Antares_Pharma_Inc_Manufacturing_Agreeme_AgreementDate` — In the Antares Pharma, Inc. - Manufacturing Agreement agreement, what is the date of the agreement?
+  - flat_cuad: hit=True, rank=2
+  - hybrid_cuad: hit=True, rank=1
+- `cuad_SPARKLINGSPRINGWATERHOLDINGSLTD_07_03_20_WarrantyDuration` — In the Sparklingspringwaterholdingsltd agreement, how long does the warranty last?
+  - flat_cuad: hit=True, rank=2
+  - hybrid_cuad: hit=True, rank=1
+- `cuad_CCAINDUSTRIESINC_04_14_2014_EX_10_1_OUTS_EffectiveDate` — In the Ccaindustriesinc agreement, what is the effective date?
+  - flat_cuad: hit=True, rank=4
+  - hybrid_cuad: hit=True, rank=7
+- `cuad_MPLXLP_06_17_2015_EX_10_1_TRANSPORTATION_TerminationForConvenience` — In the Mplxlp agreement, can a party terminate for convenience?
+  - flat_cuad: hit=True, rank=6
+  - hybrid_cuad: hit=False, rank=0
+- `cuad_KIROMICBIOPHARMA_INC_04_08_2020_EX_10_28_Parties` — In the Kiromicbiopharma,Inc agreement, who are the parties to this contract?
+  - flat_cuad: hit=True, rank=1
+  - hybrid_cuad: hit=True, rank=5
+- `cuad_CCAINDUSTRIESINC_04_14_2014_EX_10_1_OUTS_ExpirationDate` — In the Ccaindustriesinc agreement, when does the initial term expire?
+  - flat_cuad: hit=True, rank=2
+  - hybrid_cuad: hit=True, rank=5
+- `cuad_VERTICALNETINC_04_01_2002_EX_10_19_MAINT_RenewalTerm` — In the Verticalnetinc agreement, what is the renewal term?
+  - flat_cuad: hit=True, rank=4
+  - hybrid_cuad: hit=True, rank=2
+- `cuad_VARIABLESEPARATEACCOUNT_04_30_2014_EX_13_GoverningLaw` — In the Variableseparateaccount agreement, which law governs this contract?
+  - flat_cuad: hit=True, rank=4
+  - hybrid_cuad: hit=True, rank=5
+- `cuad_QIWI_06_16_2017_EX_99_D_2_COOPERATION_AG_ExpirationDate` — In the Qiwi agreement, when does the initial term expire?
+  - flat_cuad: hit=True, rank=4
+  - hybrid_cuad: hit=False, rank=0
+- `cuad_NeoformaInc_19991202_S_1A_EX_10_26_52245_RevenueProfitSharing` — In the Neoformainc 19991202 S-1A Ex-10.26 5224521 Ex-10.26 Co-Branding Agreement agreement, what revenue or profit sharing applies?
+  - flat_cuad: hit=True, rank=7
+  - hybrid_cuad: hit=True, rank=6
+- `cuad_EhaveInc_20190515_20_F_EX_4_44_11678816__Insurance` — In the Ehaveinc 20190515 20-F Ex-4.44 11678816 Ex-4.44 License Agreement  Reseller Agreement agreement, what insurance must be maintained?
+  - flat_cuad: hit=True, rank=2
+  - hybrid_cuad: hit=True, rank=1
+- `cuad_IdeanomicsInc_20160330_10_K_EX_10_26_951_AuditRights` — In the Ideanomicsinc 20160330 10-K Ex-10.26 9512211 Ex-10.26 Content License Agreement agreement, what audit rights does a party have over the counterparty's records?
+  - flat_cuad: hit=True, rank=3
+  - hybrid_cuad: hit=True, rank=2
+- `cuad_BLUEHILLSBANCORP_INC_05_20_2014_EX_1_1_A_MinimumCommitment` — In the Bluehillsbancorp,Inc agreement, what minimum commitment or minimum order applies?
+  - flat_cuad: hit=True, rank=6
+  - hybrid_cuad: hit=True, rank=2
+- `cuad_KIROMICBIOPHARMA_INC_04_08_2020_EX_10_28_RevenueProfitSharing` — In the Kiromicbiopharma,Inc agreement, what revenue or profit sharing applies?
+  - flat_cuad: hit=True, rank=2
+  - hybrid_cuad: hit=False, rank=0
+- `cuad_NETGEAR_INC_04_21_2003_EX_10_16_DISTRIBU_GoverningLaw` — In the Netgear,Inc agreement, which law governs this contract?
+  - flat_cuad: hit=True, rank=4
+  - hybrid_cuad: hit=True, rank=1
+- `cuad_BloomEnergyCorp_20180321_DRSA_on_S_1_EX__EffectiveDate` — In the Bloomenergycorp 20180321 Drsa (On S-1) Ex-10 11240356 Ex-10 Maintenance Agreement agreement, what is the effective date?
+  - flat_cuad: hit=True, rank=3
+  - hybrid_cuad: hit=False, rank=0
+- `cuad_DIVERSINETCORP_03_01_2012_EX_4_RESELLER__UncappedLiability` — In the Diversinetcorp agreement, is any liability uncapped?
+  - flat_cuad: hit=True, rank=2
+  - hybrid_cuad: hit=True, rank=1
+- `cuad_Apollo_Endosurgery_Manufacturing_and_Sup_AntiAssignment` — In the Apollo Endosurgery - Manufacturing And Supply Agreement agreement, is consent or notice required before the contract is assigned?
+  - flat_cuad: hit=True, rank=2
+  - hybrid_cuad: hit=True, rank=3
+- `cuad_ADAPTIMMUNETHERAPEUTICSPLC_04_06_2017_EX_PostTerminationServices` — In the Adaptimmunetherapeuticsplc agreement, what obligations survive termination?
+  - flat_cuad: hit=True, rank=1
+  - hybrid_cuad: hit=True, rank=6
+- `cuad_Apollo_Endosurgery_Manufacturing_and_Sup_Parties` — In the Apollo Endosurgery - Manufacturing And Supply Agreement agreement, who are the parties to this contract?
+  - flat_cuad: hit=True, rank=6
+  - hybrid_cuad: hit=True, rank=2
+- `cuad_FTENETWORKS_INC_02_18_2016_EX_99_4_STRAT_Insurance` — In the Ftenetworks,Inc agreement, what insurance must be maintained?
+  - flat_cuad: hit=True, rank=3
+  - hybrid_cuad: hit=False, rank=0
+- `cuad_GALACTICOMMTECHNOLOGIESINC_11_07_1997_EX_LicenseGrant` — In the Galacticommtechnologiesinc agreement, what license is granted?
+  - flat_cuad: hit=True, rank=1
+  - hybrid_cuad: hit=True, rank=2
+- `cuad_ADAPTIMMUNETHERAPEUTICSPLC_04_06_2017_EX_Insurance` — In the Adaptimmunetherapeuticsplc agreement, what insurance must be maintained?
+  - flat_cuad: hit=True, rank=1
+  - hybrid_cuad: hit=True, rank=4
+- `cuad_CardlyticsInc_20180112_S_1_EX_10_16_1100_DocumentName` — In the Cardlyticsinc 20180112 S-1 Ex-10.16 11002987 Ex-10.16 Maintenance Agreement4 agreement, what is the name of this contract?
+  - flat_cuad: hit=False, rank=0
+  - hybrid_cuad: hit=True, rank=3
+- `cuad_NeoformaInc_19991202_S_1A_EX_10_26_52245_NonCompete` — In the Neoformainc 19991202 S-1A Ex-10.26 5224521 Ex-10.26 Co-Branding Agreement agreement, what non-compete restriction applies?
+  - flat_cuad: hit=True, rank=5
+  - hybrid_cuad: hit=False, rank=0

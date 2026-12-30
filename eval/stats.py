@@ -125,8 +125,8 @@ def mcnemar_exact(a_correct: list[bool], b_correct: list[bool]) -> dict:
     if len(a_correct) != len(b_correct):
         raise ValueError("paired samples must be the same length")
 
-    b = sum(1 for x, y in zip(a_correct, b_correct) if x and not y)  # a only
-    c = sum(1 for x, y in zip(a_correct, b_correct) if y and not x)  # b only
+    b = sum(1 for x, y in zip(a_correct, b_correct, strict=True) if x and not y)  # a only
+    c = sum(1 for x, y in zip(a_correct, b_correct, strict=True) if y and not x)  # b only
     n = b + c
 
     if n == 0:
@@ -155,7 +155,7 @@ def paired_diff_ci(
     """Bootstrap CI for (b - a) accuracy, resampling questions as units."""
     if len(a_correct) != len(b_correct):
         raise ValueError("paired samples must be the same length")
-    diffs = [float(y) - float(x) for x, y in zip(a_correct, b_correct)]
+    diffs = [float(y) - float(x) for x, y in zip(a_correct, b_correct, strict=True)]
     return bootstrap_ci(diffs, resamples=resamples, level=level, seed=seed)
 
 

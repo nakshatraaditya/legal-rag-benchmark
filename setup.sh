@@ -13,7 +13,7 @@ echo ""
 # Check Python
 PYTHON=$(command -v python3 || command -v python || echo "")
 if [ -z "$PYTHON" ]; then
-  echo "✗ Python 3.9+ not found. Install from https://python.org"
+  echo "✗ Python 3.10+ not found. Install from https://python.org"
   exit 1
 fi
 

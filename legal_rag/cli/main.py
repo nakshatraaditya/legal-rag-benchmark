@@ -17,7 +17,7 @@ def _get_rag(config: str | None = None):
 
 
 @click.group()
-@click.version_option("0.1.0", prog_name="legal-rag")
+@click.version_option("0.2.0", prog_name="legal-rag")
 def cli():
     """Legal RAG — offline document retrieval for confidential legal files."""
     pass
@@ -242,7 +242,9 @@ def serve(host: str | None, port: int | None, config: str | None):
     import uvicorn
 
     from legal_rag.web.app import create_app
-    app = create_app(config_path=config)
+    # Requests must name a loopback host, the bind address, or a name listed in
+    # LEGAL_RAG_ALLOWED_HOSTS (guards against DNS rebinding).
+    app = create_app(config_path=config, allowed_hosts=[_host])
     uvicorn.run(app, host=_host, port=_port, log_level="warning")
 
 

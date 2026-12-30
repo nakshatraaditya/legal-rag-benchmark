@@ -1,0 +1,1852 @@
+{
+  "backend": "flat",
+  "top_k": 7,
+  "n": 262,
+  "retrieval_only": true,
+  "hit_rate": 0.31679389312977096,
+  "mrr": 0.1456015994183933,
+  "hit_rate_ci": [
+    0.263454272093034,
+    0.3754282392216752
+  ],
+  "mrr_ci": [
+    0.11379498364231189,
+    0.17914394765539804
+  ],
+  "rows": [
+    {
+      "id": "cuad_BloomEnergyCorp_20180321_DRSA_on_S_1_EX__UncappedLiability",
+      "type": "extractive",
+      "question": "In the Bloomenergycorp 20180321 Drsa (On S-1) Ex-10 11240356 Ex-10 Maintenance Agreement agreement, is any liability uncapped?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_OLDAPIWIND_DOWNLTD_01_08_2016_EX_1_3_AGE_Parties",
+      "type": "extractive",
+      "question": "In the Oldapiwind-Downltd agreement, who are the parties to this contract?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_ReedsInc_20191113_10_Q_EX_10_4_11888303__IpOwnershipAssignment",
+      "type": "extractive",
+      "question": "In the Reedsinc 20191113 10-Q Ex-10.4 11888303 Ex-10.4 Development Agreement agreement, who owns intellectual property created under this contract?",
+      "rank": 1,
+      "hit": true
+    },
+    {
+      "id": "cuad_IpassInc_20181203_8_K_EX_99_1_11445874_E_LicenseGrant",
+      "type": "extractive",
+      "question": "In the Ipassinc 20181203 8-K Ex-99.1 11445874 Ex-99.1 Reseller Agreement agreement, what license is granted?",
+      "rank": 5,
+      "hit": true
+    },
+    {
+      "id": "cuad_PROLONGINTERNATIONALCORP_03_23_1998_EX_1_GoverningLaw",
+      "type": "extractive",
+      "question": "In the Prolonginternationalcorp agreement, which law governs this contract?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_Microgenics_Corporation_Collaborative_De_LicenseGrant",
+      "type": "extractive",
+      "question": "In the Microgenics Corporation - Collaborative Development And Commercialization Agreement agreement, what license is granted?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_ELANDIAINTERNATIONALINC_04_25_2007_EX_10_TerminationForConvenience",
+      "type": "extractive",
+      "question": "In the Elandiainternationalinc agreement, can a party terminate for convenience?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_KIROMICBIOPHARMA_INC_04_08_2020_EX_10_28_AntiAssignment",
+      "type": "extractive",
+      "question": "In the Kiromicbiopharma,Inc agreement, is consent or notice required before the contract is assigned?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_Antares_Pharma_Inc_Manufacturing_Agreeme_ExpirationDate",
+      "type": "extractive",
+      "question": "In the Antares Pharma, Inc. - Manufacturing Agreement agreement, when does the initial term expire?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_LECLANCHE_S_A_JOINT_DEVELOPMENT_AND_MARK_Parties",
+      "type": "extractive",
+      "question": "In the Leclanche\u0301 S.A. - Joint Development And Marketing Agreement agreement, who are the parties to this contract?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_ReedsInc_20191113_10_Q_EX_10_4_11888303__GoverningLaw",
+      "type": "extractive",
+      "question": "In the Reedsinc 20191113 10-Q Ex-10.4 11888303 Ex-10.4 Development Agreement agreement, which law governs this contract?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_ELANDIAINTERNATIONALINC_04_25_2007_EX_10_PriceRestrictions",
+      "type": "extractive",
+      "question": "In the Elandiainternationalinc agreement, what restrictions apply to changing prices?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_AudibleInc_20001113_10_Q_EX_10_32_259958_UncappedLiability",
+      "type": "extractive",
+      "question": "In the Audibleinc 20001113 10-Q Ex-10.32 2599586 Ex-10.32 Co-Branding Agreement  Marketing Agreement  Investment Distribution Agreement agreement, is any liability uncapped?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_BellringBrandsInc_20190920_S_1_EX_10_12__MinimumCommitment",
+      "type": "extractive",
+      "question": "In the Bellringbrandsinc 20190920 S-1 Ex-10.12 11817081 Ex-10.12 Manufacturing Agreement2 agreement, what minimum commitment or minimum order applies?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_ReedsInc_20191113_10_Q_EX_10_4_11888303__UncappedLiability",
+      "type": "extractive",
+      "question": "In the Reedsinc 20191113 10-Q Ex-10.4 11888303 Ex-10.4 Development Agreement agreement, is any liability uncapped?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_LifewayFoodsInc_20160316_10_K_EX_10_24_9_IrrevocableOrPerpetualLicense",
+      "type": "extractive",
+      "question": "In the Lifewayfoodsinc 20160316 10-K Ex-10.24 9489766 Ex-10.24 Endorsement Agreement agreement, is the license grant irrevocable or perpetual?",
+      "rank": 3,
+      "hit": true
+    },
+    {
+      "id": "cuad_ExactSciencesCorp_20180822_8_K_EX_10_1_1_NonTransferableLicense",
+      "type": "extractive",
+      "question": "In the Exactsciencescorp 20180822 8-K Ex-10.1 11331629 Ex-10.1 Promotion Agreement agreement, is the license transferable to a third party?",
+      "rank": 3,
+      "hit": true
+    },
+    {
+      "id": "cuad_BLUEFLYINC_03_27_2002_EX_10_27_e_busines_EffectiveDate",
+      "type": "extractive",
+      "question": "In the Blueflyinc agreement, what is the effective date?",
+      "rank": 2,
+      "hit": true
+    },
+    {
+      "id": "cuad_IdeanomicsInc_20160330_10_K_EX_10_26_951_RevenueProfitSharing",
+      "type": "extractive",
+      "question": "In the Ideanomicsinc 20160330 10-K Ex-10.26 9512211 Ex-10.26 Content License Agreement agreement, what revenue or profit sharing applies?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_BLUEFLYINC_03_27_2002_EX_10_27_e_busines_UncappedLiability",
+      "type": "extractive",
+      "question": "In the Blueflyinc agreement, is any liability uncapped?",
+      "rank": 6,
+      "hit": true
+    },
+    {
+      "id": "cuad_SPARKLINGSPRINGWATERHOLDINGSLTD_07_03_20_DocumentName",
+      "type": "extractive",
+      "question": "In the Sparklingspringwaterholdingsltd agreement, what is the name of this contract?",
+      "rank": 3,
+      "hit": true
+    },
+    {
+      "id": "cuad_Antares_Pharma_Inc_Manufacturing_Agreeme_GoverningLaw",
+      "type": "extractive",
+      "question": "In the Antares Pharma, Inc. - Manufacturing Agreement agreement, which law governs this contract?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_CCAINDUSTRIESINC_04_14_2014_EX_10_1_OUTS_AuditRights",
+      "type": "extractive",
+      "question": "In the Ccaindustriesinc agreement, what audit rights does a party have over the counterparty's records?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_EmmisCommunicationsCorp_20191125_8_K_EX__DocumentName",
+      "type": "extractive",
+      "question": "In the Emmiscommunicationscorp 20191125 8-K Ex-10.6 11906433 Ex-10.6 Marketing Agreement agreement, what is the name of this contract?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_FTENETWORKS_INC_02_18_2016_EX_99_4_STRAT_RenewalTerm",
+      "type": "extractive",
+      "question": "In the Ftenetworks,Inc agreement, what is the renewal term?",
+      "rank": 6,
+      "hit": true
+    },
+    {
+      "id": "cuad_DIVERSINETCORP_03_01_2012_EX_4_RESELLER__CapOnLiability",
+      "type": "extractive",
+      "question": "In the Diversinetcorp agreement, what is the cap on liability?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_TomOnlineInc_20060501_20_F_EX_4_46_74970_EffectiveDate",
+      "type": "extractive",
+      "question": "In the Tomonlineinc 20060501 20-F Ex-4.46 749700 Ex-4.46 Co-Branding Agreement agreement, what is the effective date?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_FIBROGENINC_10_01_2014_EX_10_11_COLLABOR_LicenseGrant",
+      "type": "extractive",
+      "question": "In the Fibrogeninc agreement, what license is granted?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_OAKTREECAPITALGROUP_LLC_03_02_2020_EX_10_AntiAssignment",
+      "type": "extractive",
+      "question": "In the Oaktreecapitalgroup,Llc agreement, is consent or notice required before the contract is assigned?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_KINGPHARMACEUTICALSINC_08_09_2006_EX_10__MinimumCommitment",
+      "type": "extractive",
+      "question": "In the Kingpharmaceuticalsinc agreement, what minimum commitment or minimum order applies?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_Apollo_Endosurgery_Manufacturing_and_Sup_MinimumCommitment",
+      "type": "extractive",
+      "question": "In the Apollo Endosurgery - Manufacturing And Supply Agreement agreement, what minimum commitment or minimum order applies?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_BLUEFLYINC_03_27_2002_EX_10_27_e_busines_IrrevocableOrPerpetualLicense",
+      "type": "extractive",
+      "question": "In the Blueflyinc agreement, is the license grant irrevocable or perpetual?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_LECLANCHE_S_A_JOINT_DEVELOPMENT_AND_MARK_NoSolicitOfEmployees",
+      "type": "extractive",
+      "question": "In the Leclanche\u0301 S.A. - Joint Development And Marketing Agreement agreement, is a party restricted from soliciting the counterparty's employees?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_GluMobileInc_20070319_S_1A_EX_10_09_4366_RevenueProfitSharing",
+      "type": "extractive",
+      "question": "In the Glumobileinc 20070319 S-1A Ex-10.09 436630 Ex-10.09 Content License Agreement2 agreement, what revenue or profit sharing applies?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_IdeanomicsInc_20160330_10_K_EX_10_26_951_AntiAssignment",
+      "type": "extractive",
+      "question": "In the Ideanomicsinc 20160330 10-K Ex-10.26 9512211 Ex-10.26 Content License Agreement agreement, is consent or notice required before the contract is assigned?",
+      "rank": 1,
+      "hit": true
+    },
+    {
+      "id": "cuad_IGENEBIOTECHNOLOGYINC_05_13_2003_EX_1_JO_RofrRofoRofn",
+      "type": "extractive",
+      "question": "In the Igenebiotechnologyinc agreement, is there a right of first refusal, offer, or negotiation?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_IPAYMENT_INC_05_14_2007_EX_10_1_SPONSORS_TerminationForConvenience",
+      "type": "extractive",
+      "question": "In the Ipayment,Inc agreement, can a party terminate for convenience?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_BloomEnergyCorp_20180321_DRSA_on_S_1_EX__ExpirationDate",
+      "type": "extractive",
+      "question": "In the Bloomenergycorp 20180321 Drsa (On S-1) Ex-10 11240356 Ex-10 Maintenance Agreement agreement, when does the initial term expire?",
+      "rank": 1,
+      "hit": true
+    },
+    {
+      "id": "cuad_TomOnlineInc_20060501_20_F_EX_4_46_74970_NonTransferableLicense",
+      "type": "extractive",
+      "question": "In the Tomonlineinc 20060501 20-F Ex-4.46 749700 Ex-4.46 Co-Branding Agreement agreement, is the license transferable to a third party?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_NeoformaInc_19991202_S_1A_EX_10_26_52245_NoticePeriodToTerminateRenewal",
+      "type": "extractive",
+      "question": "In the Neoformainc 19991202 S-1A Ex-10.26 5224521 Ex-10.26 Co-Branding Agreement agreement, what notice is required to terminate the renewal?",
+      "rank": 1,
+      "hit": true
+    },
+    {
+      "id": "cuad_MANUFACTURERSSERVICESLTD_06_05_2000_EX_1_PostTerminationServices",
+      "type": "extractive",
+      "question": "In the Manufacturersservicesltd agreement, what obligations survive termination?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_GluMobileInc_20070319_S_1A_EX_10_09_4366_DocumentName",
+      "type": "extractive",
+      "question": "In the Glumobileinc 20070319 S-1A Ex-10.09 436630 Ex-10.09 Content License Agreement2 agreement, what is the name of this contract?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_NakedBrandGroupInc_20150731_POS_AM_on_S__VolumeRestriction",
+      "type": "extractive",
+      "question": "In the Nakedbrandgroupinc 20150731 Pos Am (On S-1) Ex-10.75 9196027 Ex-10.75 Endorsement Agreement agreement, what volume restriction applies?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_CERES_INC_01_25_2012_EX_10_20_Collaborat_LicenseGrant",
+      "type": "extractive",
+      "question": "In the Ceres,Inc agreement, what license is granted?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_KINGPHARMACEUTICALSINC_08_09_2006_EX_10__MinimumCommitment",
+      "type": "extractive",
+      "question": "In the Kingpharmaceuticalsinc agreement, what minimum commitment or minimum order applies?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_UnionDentalHoldingsInc_20050204_8_KA_EX__AuditRights",
+      "type": "extractive",
+      "question": "In the Uniondentalholdingsinc 20050204 8-Ka Ex-10 3345577 Ex-10 Affiliate Agreement agreement, what audit rights does a party have over the counterparty's records?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_Antares_Pharma_Inc_Manufacturing_Agreeme_AntiAssignment",
+      "type": "extractive",
+      "question": "In the Antares Pharma, Inc. - Manufacturing Agreement agreement, is consent or notice required before the contract is assigned?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_LIMEENERGYCO_09_09_1999_EX_10_DISTRIBUTO_NoSolicitOfCustomers",
+      "type": "extractive",
+      "question": "In the Limeenergyco agreement, is a party restricted from soliciting the counterparty's customers?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_TomOnlineInc_20060501_20_F_EX_4_46_74970_ChangeOfControl",
+      "type": "extractive",
+      "question": "In the Tomonlineinc 20060501 20-F Ex-4.46 749700 Ex-4.46 Co-Branding Agreement agreement, what happens on a change of control?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_EhaveInc_20190515_20_F_EX_4_44_11678816__Exclusivity",
+      "type": "extractive",
+      "question": "In the Ehaveinc 20190515 20-F Ex-4.44 11678816 Ex-4.44 License Agreement  Reseller Agreement agreement, what exclusive dealing commitment applies?",
+      "rank": 2,
+      "hit": true
+    },
+    {
+      "id": "cuad_TomOnlineInc_20060501_20_F_EX_4_46_74970_IpOwnershipAssignment",
+      "type": "extractive",
+      "question": "In the Tomonlineinc 20060501 20-F Ex-4.46 749700 Ex-4.46 Co-Branding Agreement agreement, who owns intellectual property created under this contract?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_ExactSciencesCorp_20180822_8_K_EX_10_1_1_AuditRights",
+      "type": "extractive",
+      "question": "In the Exactsciencescorp 20180822 8-K Ex-10.1 11331629 Ex-10.1 Promotion Agreement agreement, what audit rights does a party have over the counterparty's records?",
+      "rank": 7,
+      "hit": true
+    },
+    {
+      "id": "cuad_HYDRONTECHNOLOGIESINC_03_31_1997_EX_10_4_ThirdPartyBeneficiary",
+      "type": "extractive",
+      "question": "In the Hydrontechnologiesinc agreement, is there a third party beneficiary?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_ExactSciencesCorp_20180822_8_K_EX_10_1_1_Insurance",
+      "type": "extractive",
+      "question": "In the Exactsciencescorp 20180822 8-K Ex-10.1 11331629 Ex-10.1 Promotion Agreement agreement, what insurance must be maintained?",
+      "rank": 7,
+      "hit": true
+    },
+    {
+      "id": "cuad_UnionDentalHoldingsInc_20050204_8_KA_EX__ExpirationDate",
+      "type": "extractive",
+      "question": "In the Uniondentalholdingsinc 20050204 8-Ka Ex-10 3345577 Ex-10 Affiliate Agreement agreement, when does the initial term expire?",
+      "rank": 5,
+      "hit": true
+    },
+    {
+      "id": "cuad_SPARKLINGSPRINGWATERHOLDINGSLTD_07_03_20_AntiAssignment",
+      "type": "extractive",
+      "question": "In the Sparklingspringwaterholdingsltd agreement, is consent or notice required before the contract is assigned?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_VertexEnergyInc_20200113_8_K_EX_10_1_119_EffectiveDate",
+      "type": "extractive",
+      "question": "In the Vertexenergyinc 20200113 8-K Ex-10.1 11943624 Ex-10.1 Marketing Agreement agreement, what is the effective date?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_SightLife_Surgical_Inc_STRATEGIC_SALES_M_IpOwnershipAssignment",
+      "type": "extractive",
+      "question": "In the Sightlife Surgical, Inc. - Strategic Sales   Marketing Agreement agreement, who owns intellectual property created under this contract?",
+      "rank": 3,
+      "hit": true
+    },
+    {
+      "id": "cuad_EhaveInc_20190515_20_F_EX_4_44_11678816__AuditRights",
+      "type": "extractive",
+      "question": "In the Ehaveinc 20190515 20-F Ex-4.44 11678816 Ex-4.44 License Agreement  Reseller Agreement agreement, what audit rights does a party have over the counterparty's records?",
+      "rank": 3,
+      "hit": true
+    },
+    {
+      "id": "cuad_SPARKLINGSPRINGWATERHOLDINGSLTD_07_03_20_WarrantyDuration",
+      "type": "extractive",
+      "question": "In the Sparklingspringwaterholdingsltd agreement, how long does the warranty last?",
+      "rank": 7,
+      "hit": true
+    },
+    {
+      "id": "cuad_CCAINDUSTRIESINC_04_14_2014_EX_10_1_OUTS_GoverningLaw",
+      "type": "extractive",
+      "question": "In the Ccaindustriesinc agreement, which law governs this contract?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_VERICELCORP_08_06_2019_EX_10_10_SUPPLY_A_VolumeRestriction",
+      "type": "extractive",
+      "question": "In the Vericelcorp agreement, what volume restriction applies?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_ReynoldsConsumerProductsInc_20200121_S_1_CapOnLiability",
+      "type": "extractive",
+      "question": "In the Reynoldsconsumerproductsinc 20200121 S-1A Ex-10.22 11948918 Ex-10.22 Service Agreement agreement, what is the cap on liability?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_ExactSciencesCorp_20180822_8_K_EX_10_1_1_RofrRofoRofn",
+      "type": "extractive",
+      "question": "In the Exactsciencescorp 20180822 8-K Ex-10.1 11331629 Ex-10.1 Promotion Agreement agreement, is there a right of first refusal, offer, or negotiation?",
+      "rank": 4,
+      "hit": true
+    },
+    {
+      "id": "cuad_TcPipelinesLp_20160226_10_K_EX_99_12_945_VolumeRestriction",
+      "type": "extractive",
+      "question": "In the Tcpipelineslp 20160226 10-K Ex-99.12 9454048 Ex-99.12 Transportation Agreement agreement, what volume restriction applies?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_VERTICALNETINC_04_01_2002_EX_10_19_MAINT_ExpirationDate",
+      "type": "extractive",
+      "question": "In the Verticalnetinc agreement, when does the initial term expire?",
+      "rank": 3,
+      "hit": true
+    },
+    {
+      "id": "cuad_IpassInc_20181203_8_K_EX_99_1_11445874_E_Exclusivity",
+      "type": "extractive",
+      "question": "In the Ipassinc 20181203 8-K Ex-99.1 11445874 Ex-99.1 Reseller Agreement agreement, what exclusive dealing commitment applies?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_CytodynInc_20200109_10_Q_EX_10_5_1194163_AntiAssignment",
+      "type": "extractive",
+      "question": "In the Cytodyninc 20200109 10-Q Ex-10.5 11941634 Ex-10.5 License Agreement agreement, is consent or notice required before the contract is assigned?",
+      "rank": 6,
+      "hit": true
+    },
+    {
+      "id": "cuad_VERICELCORP_08_06_2019_EX_10_10_SUPPLY_A_VolumeRestriction",
+      "type": "extractive",
+      "question": "In the Vericelcorp agreement, what volume restriction applies?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_MPLXLP_06_17_2015_EX_10_1_TRANSPORTATION_VolumeRestriction",
+      "type": "extractive",
+      "question": "In the Mplxlp agreement, what volume restriction applies?",
+      "rank": 5,
+      "hit": true
+    },
+    {
+      "id": "cuad_MANUFACTURERSSERVICESLTD_06_05_2000_EX_1_PostTerminationServices",
+      "type": "extractive",
+      "question": "In the Manufacturersservicesltd agreement, what obligations survive termination?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_FTENETWORKS_INC_02_18_2016_EX_99_4_STRAT_NoticePeriodToTerminateRenewal",
+      "type": "extractive",
+      "question": "In the Ftenetworks,Inc agreement, what notice is required to terminate the renewal?",
+      "rank": 3,
+      "hit": true
+    },
+    {
+      "id": "cuad_LECLANCHE_S_A_JOINT_DEVELOPMENT_AND_MARK_ChangeOfControl",
+      "type": "extractive",
+      "question": "In the Leclanche\u0301 S.A. - Joint Development And Marketing Agreement agreement, what happens on a change of control?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_WOMENSGOLFUNLIMITEDINC_03_29_2000_EX_10__IpOwnershipAssignment",
+      "type": "extractive",
+      "question": "In the Womensgolfunlimitedinc agreement, who owns intellectual property created under this contract?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_REGANHOLDINGCORP_03_31_2008_EX_10_LICENS_LicenseGrant",
+      "type": "extractive",
+      "question": "In the Reganholdingcorp agreement, what license is granted?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_AudibleInc_20001113_10_Q_EX_10_32_259958_Exclusivity",
+      "type": "extractive",
+      "question": "In the Audibleinc 20001113 10-Q Ex-10.32 2599586 Ex-10.32 Co-Branding Agreement  Marketing Agreement  Investment Distribution Agreement agreement, what exclusive dealing commitment applies?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_SmartRxSystemsInc_20180914_1_A_EX1A_6_MA_RevenueProfitSharing",
+      "type": "extractive",
+      "question": "In the Smartrxsystemsinc 20180914 1-A Ex1A-6 Mat Ctrct 11351705 Ex1A-6 Mat Ctrct Distributor Agreement agreement, what revenue or profit sharing applies?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_LECLANCHE_S_A_JOINT_DEVELOPMENT_AND_MARK_ExpirationDate",
+      "type": "extractive",
+      "question": "In the Leclanche\u0301 S.A. - Joint Development And Marketing Agreement agreement, when does the initial term expire?",
+      "rank": 2,
+      "hit": true
+    },
+    {
+      "id": "cuad_EhaveInc_20190515_20_F_EX_4_44_11678816__SourceCodeEscrow",
+      "type": "extractive",
+      "question": "In the Ehaveinc 20190515 20-F Ex-4.44 11678816 Ex-4.44 License Agreement  Reseller Agreement agreement, is source code required to be placed in escrow?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_NeoformaInc_19991202_S_1A_EX_10_26_52245_AuditRights",
+      "type": "extractive",
+      "question": "In the Neoformainc 19991202 S-1A Ex-10.26 5224521 Ex-10.26 Co-Branding Agreement agreement, what audit rights does a party have over the counterparty's records?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_ELANDIAINTERNATIONALINC_04_25_2007_EX_10_LiquidatedDamages",
+      "type": "extractive",
+      "question": "In the Elandiainternationalinc agreement, what liquidated damages apply?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_CardlyticsInc_20180112_S_1_EX_10_16_1100_RenewalTerm",
+      "type": "extractive",
+      "question": "In the Cardlyticsinc 20180112 S-1 Ex-10.16 11002987 Ex-10.16 Maintenance Agreement4 agreement, what is the renewal term?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_BLUEFLYINC_03_27_2002_EX_10_27_e_busines_LicenseGrant",
+      "type": "extractive",
+      "question": "In the Blueflyinc agreement, what license is granted?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_KINGPHARMACEUTICALSINC_08_09_2006_EX_10__RenewalTerm",
+      "type": "extractive",
+      "question": "In the Kingpharmaceuticalsinc agreement, what is the renewal term?",
+      "rank": 5,
+      "hit": true
+    },
+    {
+      "id": "cuad_LIMEENERGYCO_09_09_1999_EX_10_DISTRIBUTO_AntiAssignment",
+      "type": "extractive",
+      "question": "In the Limeenergyco agreement, is consent or notice required before the contract is assigned?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_HYDRONTECHNOLOGIESINC_03_31_1997_EX_10_4_CovenantNotToSue",
+      "type": "extractive",
+      "question": "In the Hydrontechnologiesinc agreement, is a party restricted from challenging the counterparty's intellectual property?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_CERES_INC_01_25_2012_EX_10_20_Collaborat_LicenseGrant",
+      "type": "extractive",
+      "question": "In the Ceres,Inc agreement, what license is granted?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_FIBROGENINC_10_01_2014_EX_10_11_COLLABOR_Exclusivity",
+      "type": "extractive",
+      "question": "In the Fibrogeninc agreement, what exclusive dealing commitment applies?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_KIROMICBIOPHARMA_INC_04_08_2020_EX_10_28_EffectiveDate",
+      "type": "extractive",
+      "question": "In the Kiromicbiopharma,Inc agreement, what is the effective date?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_AudibleInc_20001113_10_Q_EX_10_32_259958_RevenueProfitSharing",
+      "type": "extractive",
+      "question": "In the Audibleinc 20001113 10-Q Ex-10.32 2599586 Ex-10.32 Co-Branding Agreement  Marketing Agreement  Investment Distribution Agreement agreement, what revenue or profit sharing applies?",
+      "rank": 6,
+      "hit": true
+    },
+    {
+      "id": "cuad_NETGEAR_INC_04_21_2003_EX_10_16_DISTRIBU_WarrantyDuration",
+      "type": "extractive",
+      "question": "In the Netgear,Inc agreement, how long does the warranty last?",
+      "rank": 3,
+      "hit": true
+    },
+    {
+      "id": "cuad_ReynoldsConsumerProductsInc_20200121_S_1_AuditRights",
+      "type": "extractive",
+      "question": "In the Reynoldsconsumerproductsinc 20200121 S-1A Ex-10.22 11948918 Ex-10.22 Service Agreement agreement, what audit rights does a party have over the counterparty's records?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_LegacyEducationAllianceInc_20200330_10_K_UncappedLiability",
+      "type": "extractive",
+      "question": "In the Legacyeducationallianceinc 20200330 10-K Ex-10.18 12090678 Ex-10.18 Development Agreement agreement, is any liability uncapped?",
+      "rank": 1,
+      "hit": true
+    },
+    {
+      "id": "cuad_ExactSciencesCorp_20180822_8_K_EX_10_1_1_Parties",
+      "type": "extractive",
+      "question": "In the Exactsciencescorp 20180822 8-K Ex-10.1 11331629 Ex-10.1 Promotion Agreement agreement, who are the parties to this contract?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_LECLANCHE_S_A_JOINT_DEVELOPMENT_AND_MARK_AntiAssignment",
+      "type": "extractive",
+      "question": "In the Leclanche\u0301 S.A. - Joint Development And Marketing Agreement agreement, is consent or notice required before the contract is assigned?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_QIWI_06_16_2017_EX_99_D_2_COOPERATION_AG_EffectiveDate",
+      "type": "extractive",
+      "question": "In the Qiwi agreement, what is the effective date?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_EmmisCommunicationsCorp_20191125_8_K_EX__GoverningLaw",
+      "type": "extractive",
+      "question": "In the Emmiscommunicationscorp 20191125 8-K Ex-10.6 11906433 Ex-10.6 Marketing Agreement agreement, which law governs this contract?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_MANUFACTURERSSERVICESLTD_06_05_2000_EX_1_PostTerminationServices",
+      "type": "extractive",
+      "question": "In the Manufacturersservicesltd agreement, what obligations survive termination?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_PROLONGINTERNATIONALCORP_03_23_1998_EX_1_Exclusivity",
+      "type": "extractive",
+      "question": "In the Prolonginternationalcorp agreement, what exclusive dealing commitment applies?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_ReynoldsConsumerProductsInc_20200121_S_1_AuditRights",
+      "type": "extractive",
+      "question": "In the Reynoldsconsumerproductsinc 20200121 S-1A Ex-10.22 11948918 Ex-10.22 Service Agreement agreement, what audit rights does a party have over the counterparty's records?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_BloomEnergyCorp_20180321_DRSA_on_S_1_EX__MinimumCommitment",
+      "type": "extractive",
+      "question": "In the Bloomenergycorp 20180321 Drsa (On S-1) Ex-10 11240356 Ex-10 Maintenance Agreement agreement, what minimum commitment or minimum order applies?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_SPARKLINGSPRINGWATERHOLDINGSLTD_07_03_20_AgreementDate",
+      "type": "extractive",
+      "question": "In the Sparklingspringwaterholdingsltd agreement, what is the date of the agreement?",
+      "rank": 5,
+      "hit": true
+    },
+    {
+      "id": "cuad_CERES_INC_01_25_2012_EX_10_20_Collaborat_Exclusivity",
+      "type": "extractive",
+      "question": "In the Ceres,Inc agreement, what exclusive dealing commitment applies?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_DIVERSINETCORP_03_01_2012_EX_4_RESELLER__SourceCodeEscrow",
+      "type": "extractive",
+      "question": "In the Diversinetcorp agreement, is source code required to be placed in escrow?",
+      "rank": 1,
+      "hit": true
+    },
+    {
+      "id": "cuad_BloomEnergyCorp_20180321_DRSA_on_S_1_EX__CapOnLiability",
+      "type": "extractive",
+      "question": "In the Bloomenergycorp 20180321 Drsa (On S-1) Ex-10 11240356 Ex-10 Maintenance Agreement agreement, what is the cap on liability?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_IGENEBIOTECHNOLOGYINC_05_13_2003_EX_1_JO_CompetitiveRestrictionException",
+      "type": "extractive",
+      "question": "In the Igenebiotechnologyinc agreement, what exceptions apply to the competitive restrictions?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_VertexEnergyInc_20200113_8_K_EX_10_1_119_RevenueProfitSharing",
+      "type": "extractive",
+      "question": "In the Vertexenergyinc 20200113 8-K Ex-10.1 11943624 Ex-10.1 Marketing Agreement agreement, what revenue or profit sharing applies?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_Microgenics_Corporation_Collaborative_De_AuditRights",
+      "type": "extractive",
+      "question": "In the Microgenics Corporation - Collaborative Development And Commercialization Agreement agreement, what audit rights does a party have over the counterparty's records?",
+      "rank": 4,
+      "hit": true
+    },
+    {
+      "id": "cuad_QIWI_06_16_2017_EX_99_D_2_COOPERATION_AG_PostTerminationServices",
+      "type": "extractive",
+      "question": "In the Qiwi agreement, what obligations survive termination?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_EmmisCommunicationsCorp_20191125_8_K_EX__EffectiveDate",
+      "type": "extractive",
+      "question": "In the Emmiscommunicationscorp 20191125 8-K Ex-10.6 11906433 Ex-10.6 Marketing Agreement agreement, what is the effective date?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_HYDRONTECHNOLOGIESINC_03_31_1997_EX_10_4_ExpirationDate",
+      "type": "extractive",
+      "question": "In the Hydrontechnologiesinc agreement, when does the initial term expire?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_Microgenics_Corporation_Collaborative_De_RofrRofoRofn",
+      "type": "extractive",
+      "question": "In the Microgenics Corporation - Collaborative Development And Commercialization Agreement agreement, is there a right of first refusal, offer, or negotiation?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_FTENETWORKS_INC_02_18_2016_EX_99_4_STRAT_WarrantyDuration",
+      "type": "extractive",
+      "question": "In the Ftenetworks,Inc agreement, how long does the warranty last?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_AudibleInc_20001113_10_Q_EX_10_32_259958_AntiAssignment",
+      "type": "extractive",
+      "question": "In the Audibleinc 20001113 10-Q Ex-10.32 2599586 Ex-10.32 Co-Branding Agreement  Marketing Agreement  Investment Distribution Agreement agreement, is consent or notice required before the contract is assigned?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_ADAPTIMMUNETHERAPEUTICSPLC_04_06_2017_EX_JointIpOwnership",
+      "type": "extractive",
+      "question": "In the Adaptimmunetherapeuticsplc agreement, is intellectual property jointly owned?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_ADMA_BioManufacturing_LLC_Amendment_3_to_LiquidatedDamages",
+      "type": "extractive",
+      "question": "In the Adma Biomanufacturing, Llc -  Amendment #3 To Manufacturing Agreement agreement, what liquidated damages apply?",
+      "rank": 3,
+      "hit": true
+    },
+    {
+      "id": "cuad_Microgenics_Corporation_Collaborative_De_JointIpOwnership",
+      "type": "extractive",
+      "question": "In the Microgenics Corporation - Collaborative Development And Commercialization Agreement agreement, is intellectual property jointly owned?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_TcPipelinesLp_20160226_10_K_EX_99_12_945_VolumeRestriction",
+      "type": "extractive",
+      "question": "In the Tcpipelineslp 20160226 10-K Ex-99.12 9454048 Ex-99.12 Transportation Agreement agreement, what volume restriction applies?",
+      "rank": 5,
+      "hit": true
+    },
+    {
+      "id": "cuad_ELANDIAINTERNATIONALINC_04_25_2007_EX_10_ExpirationDate",
+      "type": "extractive",
+      "question": "In the Elandiainternationalinc agreement, when does the initial term expire?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_CardlyticsInc_20180112_S_1_EX_10_16_1100_WarrantyDuration",
+      "type": "extractive",
+      "question": "In the Cardlyticsinc 20180112 S-1 Ex-10.16 11002987 Ex-10.16 Maintenance Agreement4 agreement, how long does the warranty last?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_REGANHOLDINGCORP_03_31_2008_EX_10_LICENS_PostTerminationServices",
+      "type": "extractive",
+      "question": "In the Reganholdingcorp agreement, what obligations survive termination?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_Apollo_Endosurgery_Manufacturing_and_Sup_EffectiveDate",
+      "type": "extractive",
+      "question": "In the Apollo Endosurgery - Manufacturing And Supply Agreement agreement, what is the effective date?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_ReedsInc_20191113_10_Q_EX_10_4_11888303__CovenantNotToSue",
+      "type": "extractive",
+      "question": "In the Reedsinc 20191113 10-Q Ex-10.4 11888303 Ex-10.4 Development Agreement agreement, is a party restricted from challenging the counterparty's intellectual property?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_NakedBrandGroupInc_20150731_POS_AM_on_S__LicenseGrant",
+      "type": "extractive",
+      "question": "In the Nakedbrandgroupinc 20150731 Pos Am (On S-1) Ex-10.75 9196027 Ex-10.75 Endorsement Agreement agreement, what license is granted?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_IdeanomicsInc_20160330_10_K_EX_10_26_951_UncappedLiability",
+      "type": "extractive",
+      "question": "In the Ideanomicsinc 20160330 10-K Ex-10.26 9512211 Ex-10.26 Content License Agreement agreement, is any liability uncapped?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_ReynoldsConsumerProductsInc_20200121_S_1_AuditRights",
+      "type": "extractive",
+      "question": "In the Reynoldsconsumerproductsinc 20200121 S-1A Ex-10.22 11948918 Ex-10.22 Service Agreement agreement, what audit rights does a party have over the counterparty's records?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_LegacyEducationAllianceInc_20200330_10_K_CapOnLiability",
+      "type": "extractive",
+      "question": "In the Legacyeducationallianceinc 20200330 10-K Ex-10.18 12090678 Ex-10.18 Development Agreement agreement, what is the cap on liability?",
+      "rank": 1,
+      "hit": true
+    },
+    {
+      "id": "cuad_MPLXLP_06_17_2015_EX_10_1_TRANSPORTATION_RofrRofoRofn",
+      "type": "extractive",
+      "question": "In the Mplxlp agreement, is there a right of first refusal, offer, or negotiation?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_UnionDentalHoldingsInc_20050204_8_KA_EX__Parties",
+      "type": "extractive",
+      "question": "In the Uniondentalholdingsinc 20050204 8-Ka Ex-10 3345577 Ex-10 Affiliate Agreement agreement, who are the parties to this contract?",
+      "rank": 2,
+      "hit": true
+    },
+    {
+      "id": "cuad_EmmisCommunicationsCorp_20191125_8_K_EX__ExpirationDate",
+      "type": "extractive",
+      "question": "In the Emmiscommunicationscorp 20191125 8-K Ex-10.6 11906433 Ex-10.6 Marketing Agreement agreement, when does the initial term expire?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_KIROMICBIOPHARMA_INC_04_08_2020_EX_10_28_ChangeOfControl",
+      "type": "extractive",
+      "question": "In the Kiromicbiopharma,Inc agreement, what happens on a change of control?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_HYDRONTECHNOLOGIESINC_03_31_1997_EX_10_4_EffectiveDate",
+      "type": "extractive",
+      "question": "In the Hydrontechnologiesinc agreement, what is the effective date?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_ScansourceInc_20190822_10_K_EX_10_38_117_PostTerminationServices",
+      "type": "extractive",
+      "question": "In the Scansourceinc 20190822 10-K Ex-10.38 11793958 Ex-10.38 Distributor Agreement1 agreement, what obligations survive termination?",
+      "rank": 2,
+      "hit": true
+    },
+    {
+      "id": "cuad_SightLife_Surgical_Inc_STRATEGIC_SALES_M_NonCompete",
+      "type": "extractive",
+      "question": "In the Sightlife Surgical, Inc. - Strategic Sales   Marketing Agreement agreement, what non-compete restriction applies?",
+      "rank": 7,
+      "hit": true
+    },
+    {
+      "id": "cuad_IPAYMENT_INC_05_14_2007_EX_10_1_SPONSORS_CapOnLiability",
+      "type": "extractive",
+      "question": "In the Ipayment,Inc agreement, what is the cap on liability?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_ADMA_BioManufacturing_LLC_Amendment_3_to_PostTerminationServices",
+      "type": "extractive",
+      "question": "In the Adma Biomanufacturing, Llc -  Amendment #3 To Manufacturing Agreement agreement, what obligations survive termination?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_FIBROGENINC_10_01_2014_EX_10_11_COLLABOR_CapOnLiability",
+      "type": "extractive",
+      "question": "In the Fibrogeninc agreement, what is the cap on liability?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_CCAINDUSTRIESINC_04_14_2014_EX_10_1_OUTS_NoticePeriodToTerminateRenewal",
+      "type": "extractive",
+      "question": "In the Ccaindustriesinc agreement, what notice is required to terminate the renewal?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_LifewayFoodsInc_20160316_10_K_EX_10_24_9_AffiliateLicenseLicensee",
+      "type": "extractive",
+      "question": "In the Lifewayfoodsinc 20160316 10-K Ex-10.24 9489766 Ex-10.24 Endorsement Agreement agreement, does the licensee's affiliates receive a license grant?",
+      "rank": 2,
+      "hit": true
+    },
+    {
+      "id": "cuad_LegacyEducationAllianceInc_20200330_10_K_Parties",
+      "type": "extractive",
+      "question": "In the Legacyeducationallianceinc 20200330 10-K Ex-10.18 12090678 Ex-10.18 Development Agreement agreement, who are the parties to this contract?",
+      "rank": 2,
+      "hit": true
+    },
+    {
+      "id": "cuad_ReedsInc_20191113_10_Q_EX_10_4_11888303__IpOwnershipAssignment",
+      "type": "extractive",
+      "question": "In the Reedsinc 20191113 10-Q Ex-10.4 11888303 Ex-10.4 Development Agreement agreement, who owns intellectual property created under this contract?",
+      "rank": 3,
+      "hit": true
+    },
+    {
+      "id": "cuad_DIVERSINETCORP_03_01_2012_EX_4_RESELLER__CapOnLiability",
+      "type": "extractive",
+      "question": "In the Diversinetcorp agreement, what is the cap on liability?",
+      "rank": 1,
+      "hit": true
+    },
+    {
+      "id": "cuad_QIWI_06_16_2017_EX_99_D_2_COOPERATION_AG_EffectiveDate",
+      "type": "extractive",
+      "question": "In the Qiwi agreement, what is the effective date?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_MANUFACTURERSSERVICESLTD_06_05_2000_EX_1_AuditRights",
+      "type": "extractive",
+      "question": "In the Manufacturersservicesltd agreement, what audit rights does a party have over the counterparty's records?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_OAKTREECAPITALGROUP_LLC_03_02_2020_EX_10_TerminationForConvenience",
+      "type": "extractive",
+      "question": "In the Oaktreecapitalgroup,Llc agreement, can a party terminate for convenience?",
+      "rank": 2,
+      "hit": true
+    },
+    {
+      "id": "cuad_NakedBrandGroupInc_20150731_POS_AM_on_S__EffectiveDate",
+      "type": "extractive",
+      "question": "In the Nakedbrandgroupinc 20150731 Pos Am (On S-1) Ex-10.75 9196027 Ex-10.75 Endorsement Agreement agreement, what is the effective date?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_IpassInc_20181203_8_K_EX_99_1_11445874_E_MinimumCommitment",
+      "type": "extractive",
+      "question": "In the Ipassinc 20181203 8-K Ex-99.1 11445874 Ex-99.1 Reseller Agreement agreement, what minimum commitment or minimum order applies?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_LegacyEducationAllianceInc_20200330_10_K_MinimumCommitment",
+      "type": "extractive",
+      "question": "In the Legacyeducationallianceinc 20200330 10-K Ex-10.18 12090678 Ex-10.18 Development Agreement agreement, what minimum commitment or minimum order applies?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_CERES_INC_01_25_2012_EX_10_20_Collaborat_CompetitiveRestrictionException",
+      "type": "extractive",
+      "question": "In the Ceres,Inc agreement, what exceptions apply to the competitive restrictions?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_BLUEFLYINC_03_27_2002_EX_10_27_e_busines_LicenseGrant",
+      "type": "extractive",
+      "question": "In the Blueflyinc agreement, what license is granted?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_NETGEAR_INC_04_21_2003_EX_10_16_DISTRIBU_UncappedLiability",
+      "type": "extractive",
+      "question": "In the Netgear,Inc agreement, is any liability uncapped?",
+      "rank": 3,
+      "hit": true
+    },
+    {
+      "id": "cuad_LIMEENERGYCO_09_09_1999_EX_10_DISTRIBUTO_CovenantNotToSue",
+      "type": "extractive",
+      "question": "In the Limeenergyco agreement, is a party restricted from challenging the counterparty's intellectual property?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_ScansourceInc_20190822_10_K_EX_10_38_117_AffiliateLicenseLicensee",
+      "type": "extractive",
+      "question": "In the Scansourceinc 20190822 10-K Ex-10.38 11793958 Ex-10.38 Distributor Agreement1 agreement, does the licensee's affiliates receive a license grant?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_SightLife_Surgical_Inc_STRATEGIC_SALES_M_AntiAssignment",
+      "type": "extractive",
+      "question": "In the Sightlife Surgical, Inc. - Strategic Sales   Marketing Agreement agreement, is consent or notice required before the contract is assigned?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_PACIFICSYSTEMSCONTROLTECHNOLOGYINC_08_24_AntiAssignment",
+      "type": "extractive",
+      "question": "In the Pacificsystemscontroltechnologyinc agreement, is consent or notice required before the contract is assigned?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_VARIABLESEPARATEACCOUNT_04_30_2014_EX_13_Parties",
+      "type": "extractive",
+      "question": "In the Variableseparateaccount agreement, who are the parties to this contract?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_VERICELCORP_08_06_2019_EX_10_10_SUPPLY_A_LicenseGrant",
+      "type": "extractive",
+      "question": "In the Vericelcorp agreement, what license is granted?",
+      "rank": 6,
+      "hit": true
+    },
+    {
+      "id": "cuad_ReynoldsConsumerProductsInc_20200121_S_1_AuditRights",
+      "type": "extractive",
+      "question": "In the Reynoldsconsumerproductsinc 20200121 S-1A Ex-10.22 11948918 Ex-10.22 Service Agreement agreement, what audit rights does a party have over the counterparty's records?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_PROLONGINTERNATIONALCORP_03_23_1998_EX_1_AntiAssignment",
+      "type": "extractive",
+      "question": "In the Prolonginternationalcorp agreement, is consent or notice required before the contract is assigned?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_LIMEENERGYCO_09_09_1999_EX_10_DISTRIBUTO_WarrantyDuration",
+      "type": "extractive",
+      "question": "In the Limeenergyco agreement, how long does the warranty last?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_WOMENSGOLFUNLIMITEDINC_03_29_2000_EX_10__IpOwnershipAssignment",
+      "type": "extractive",
+      "question": "In the Womensgolfunlimitedinc agreement, who owns intellectual property created under this contract?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_LegacyEducationAllianceInc_20200330_10_K_RevenueProfitSharing",
+      "type": "extractive",
+      "question": "In the Legacyeducationallianceinc 20200330 10-K Ex-10.18 12090678 Ex-10.18 Development Agreement agreement, what revenue or profit sharing applies?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_TomOnlineInc_20060501_20_F_EX_4_46_74970_IpOwnershipAssignment",
+      "type": "extractive",
+      "question": "In the Tomonlineinc 20060501 20-F Ex-4.46 749700 Ex-4.46 Co-Branding Agreement agreement, who owns intellectual property created under this contract?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_KINGPHARMACEUTICALSINC_08_09_2006_EX_10__GoverningLaw",
+      "type": "extractive",
+      "question": "In the Kingpharmaceuticalsinc agreement, which law governs this contract?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_SightLife_Surgical_Inc_STRATEGIC_SALES_M_ExpirationDate",
+      "type": "extractive",
+      "question": "In the Sightlife Surgical, Inc. - Strategic Sales   Marketing Agreement agreement, when does the initial term expire?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_TcPipelinesLp_20160226_10_K_EX_99_12_945_Parties",
+      "type": "extractive",
+      "question": "In the Tcpipelineslp 20160226 10-K Ex-99.12 9454048 Ex-99.12 Transportation Agreement agreement, who are the parties to this contract?",
+      "rank": 2,
+      "hit": true
+    },
+    {
+      "id": "cuad_MANUFACTURERSSERVICESLTD_06_05_2000_EX_1_ExpirationDate",
+      "type": "extractive",
+      "question": "In the Manufacturersservicesltd agreement, when does the initial term expire?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_Antares_Pharma_Inc_Manufacturing_Agreeme_AuditRights",
+      "type": "extractive",
+      "question": "In the Antares Pharma, Inc. - Manufacturing Agreement agreement, what audit rights does a party have over the counterparty's records?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_NETGEAR_INC_04_21_2003_EX_10_16_DISTRIBU_Exclusivity",
+      "type": "extractive",
+      "question": "In the Netgear,Inc agreement, what exclusive dealing commitment applies?",
+      "rank": 4,
+      "hit": true
+    },
+    {
+      "id": "cuad_FTENETWORKS_INC_02_18_2016_EX_99_4_STRAT_Insurance",
+      "type": "extractive",
+      "question": "In the Ftenetworks,Inc agreement, what insurance must be maintained?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_MPLXLP_06_17_2015_EX_10_1_TRANSPORTATION_CapOnLiability",
+      "type": "extractive",
+      "question": "In the Mplxlp agreement, what is the cap on liability?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_REGANHOLDINGCORP_03_31_2008_EX_10_LICENS_IrrevocableOrPerpetualLicense",
+      "type": "extractive",
+      "question": "In the Reganholdingcorp agreement, is the license grant irrevocable or perpetual?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_UnionDentalHoldingsInc_20050204_8_KA_EX__TerminationForConvenience",
+      "type": "extractive",
+      "question": "In the Uniondentalholdingsinc 20050204 8-Ka Ex-10 3345577 Ex-10 Affiliate Agreement agreement, can a party terminate for convenience?",
+      "rank": 2,
+      "hit": true
+    },
+    {
+      "id": "cuad_WOMENSGOLFUNLIMITEDINC_03_29_2000_EX_10__DocumentName",
+      "type": "extractive",
+      "question": "In the Womensgolfunlimitedinc agreement, what is the name of this contract?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_GluMobileInc_20070319_S_1A_EX_10_09_4366_VolumeRestriction",
+      "type": "extractive",
+      "question": "In the Glumobileinc 20070319 S-1A Ex-10.09 436630 Ex-10.09 Content License Agreement2 agreement, what volume restriction applies?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_NETGEAR_INC_04_21_2003_EX_10_16_DISTRIBU_Insurance",
+      "type": "extractive",
+      "question": "In the Netgear,Inc agreement, what insurance must be maintained?",
+      "rank": 1,
+      "hit": true
+    },
+    {
+      "id": "cuad_PACIFICSYSTEMSCONTROLTECHNOLOGYINC_08_24_Parties",
+      "type": "extractive",
+      "question": "In the Pacificsystemscontroltechnologyinc agreement, who are the parties to this contract?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_CytodynInc_20200109_10_Q_EX_10_5_1194163_IpOwnershipAssignment",
+      "type": "extractive",
+      "question": "In the Cytodyninc 20200109 10-Q Ex-10.5 11941634 Ex-10.5 License Agreement agreement, who owns intellectual property created under this contract?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_LifewayFoodsInc_20160316_10_K_EX_10_24_9_EffectiveDate",
+      "type": "extractive",
+      "question": "In the Lifewayfoodsinc 20160316 10-K Ex-10.24 9489766 Ex-10.24 Endorsement Agreement agreement, what is the effective date?",
+      "rank": 3,
+      "hit": true
+    },
+    {
+      "id": "cuad_IpassInc_20181203_8_K_EX_99_1_11445874_E_MinimumCommitment",
+      "type": "extractive",
+      "question": "In the Ipassinc 20181203 8-K Ex-99.1 11445874 Ex-99.1 Reseller Agreement agreement, what minimum commitment or minimum order applies?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_ADMA_BioManufacturing_LLC_Amendment_3_to_CapOnLiability",
+      "type": "extractive",
+      "question": "In the Adma Biomanufacturing, Llc -  Amendment #3 To Manufacturing Agreement agreement, what is the cap on liability?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_IGENEBIOTECHNOLOGYINC_05_13_2003_EX_1_JO_ThirdPartyBeneficiary",
+      "type": "extractive",
+      "question": "In the Igenebiotechnologyinc agreement, is there a third party beneficiary?",
+      "rank": 3,
+      "hit": true
+    },
+    {
+      "id": "cuad_PROLONGINTERNATIONALCORP_03_23_1998_EX_1_Insurance",
+      "type": "extractive",
+      "question": "In the Prolonginternationalcorp agreement, what insurance must be maintained?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_VertexEnergyInc_20200113_8_K_EX_10_1_119_Exclusivity",
+      "type": "extractive",
+      "question": "In the Vertexenergyinc 20200113 8-K Ex-10.1 11943624 Ex-10.1 Marketing Agreement agreement, what exclusive dealing commitment applies?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_ADAPTIMMUNETHERAPEUTICSPLC_04_06_2017_EX_RofrRofoRofn",
+      "type": "extractive",
+      "question": "In the Adaptimmunetherapeuticsplc agreement, is there a right of first refusal, offer, or negotiation?",
+      "rank": 2,
+      "hit": true
+    },
+    {
+      "id": "cuad_NeoformaInc_19991202_S_1A_EX_10_26_52245_PostTerminationServices",
+      "type": "extractive",
+      "question": "In the Neoformainc 19991202 S-1A Ex-10.26 5224521 Ex-10.26 Co-Branding Agreement agreement, what obligations survive termination?",
+      "rank": 2,
+      "hit": true
+    },
+    {
+      "id": "cuad_CytodynInc_20200109_10_Q_EX_10_5_1194163_AuditRights",
+      "type": "extractive",
+      "question": "In the Cytodyninc 20200109 10-Q Ex-10.5 11941634 Ex-10.5 License Agreement agreement, what audit rights does a party have over the counterparty's records?",
+      "rank": 5,
+      "hit": true
+    },
+    {
+      "id": "cuad_GluMobileInc_20070319_S_1A_EX_10_09_4366_RevenueProfitSharing",
+      "type": "extractive",
+      "question": "In the Glumobileinc 20070319 S-1A Ex-10.09 436630 Ex-10.09 Content License Agreement2 agreement, what revenue or profit sharing applies?",
+      "rank": 6,
+      "hit": true
+    },
+    {
+      "id": "cuad_ScansourceInc_20190822_10_K_EX_10_38_117_EffectiveDate",
+      "type": "extractive",
+      "question": "In the Scansourceinc 20190822 10-K Ex-10.38 11793958 Ex-10.38 Distributor Agreement1 agreement, what is the effective date?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_ScansourceInc_20190822_10_K_EX_10_38_117_WarrantyDuration",
+      "type": "extractive",
+      "question": "In the Scansourceinc 20190822 10-K Ex-10.38 11793958 Ex-10.38 Distributor Agreement1 agreement, how long does the warranty last?",
+      "rank": 2,
+      "hit": true
+    },
+    {
+      "id": "cuad_ADAPTIMMUNETHERAPEUTICSPLC_04_06_2017_EX_Exclusivity",
+      "type": "extractive",
+      "question": "In the Adaptimmunetherapeuticsplc agreement, what exclusive dealing commitment applies?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_VERTICALNETINC_04_01_2002_EX_10_19_MAINT_MinimumCommitment",
+      "type": "extractive",
+      "question": "In the Verticalnetinc agreement, what minimum commitment or minimum order applies?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_IdeanomicsInc_20160330_10_K_EX_10_26_951_AntiAssignment",
+      "type": "extractive",
+      "question": "In the Ideanomicsinc 20160330 10-K Ex-10.26 9512211 Ex-10.26 Content License Agreement agreement, is consent or notice required before the contract is assigned?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_Antares_Pharma_Inc_Manufacturing_Agreeme_AgreementDate",
+      "type": "extractive",
+      "question": "In the Antares Pharma, Inc. - Manufacturing Agreement agreement, what is the date of the agreement?",
+      "rank": 2,
+      "hit": true
+    },
+    {
+      "id": "cuad_SPARKLINGSPRINGWATERHOLDINGSLTD_07_03_20_WarrantyDuration",
+      "type": "extractive",
+      "question": "In the Sparklingspringwaterholdingsltd agreement, how long does the warranty last?",
+      "rank": 2,
+      "hit": true
+    },
+    {
+      "id": "cuad_CCAINDUSTRIESINC_04_14_2014_EX_10_1_OUTS_EffectiveDate",
+      "type": "extractive",
+      "question": "In the Ccaindustriesinc agreement, what is the effective date?",
+      "rank": 4,
+      "hit": true
+    },
+    {
+      "id": "cuad_TcPipelinesLp_20160226_10_K_EX_99_12_945_GoverningLaw",
+      "type": "extractive",
+      "question": "In the Tcpipelineslp 20160226 10-K Ex-99.12 9454048 Ex-99.12 Transportation Agreement agreement, which law governs this contract?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_VARIABLESEPARATEACCOUNT_04_30_2014_EX_13_DocumentName",
+      "type": "extractive",
+      "question": "In the Variableseparateaccount agreement, what is the name of this contract?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_LifewayFoodsInc_20160316_10_K_EX_10_24_9_GoverningLaw",
+      "type": "extractive",
+      "question": "In the Lifewayfoodsinc 20160316 10-K Ex-10.24 9489766 Ex-10.24 Endorsement Agreement agreement, which law governs this contract?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_MPLXLP_06_17_2015_EX_10_1_TRANSPORTATION_TerminationForConvenience",
+      "type": "extractive",
+      "question": "In the Mplxlp agreement, can a party terminate for convenience?",
+      "rank": 6,
+      "hit": true
+    },
+    {
+      "id": "cuad_ADMA_BioManufacturing_LLC_Amendment_3_to_CapOnLiability",
+      "type": "extractive",
+      "question": "In the Adma Biomanufacturing, Llc -  Amendment #3 To Manufacturing Agreement agreement, what is the cap on liability?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_BLUEHILLSBANCORP_INC_05_20_2014_EX_1_1_A_MinimumCommitment",
+      "type": "extractive",
+      "question": "In the Bluehillsbancorp,Inc agreement, what minimum commitment or minimum order applies?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_KIROMICBIOPHARMA_INC_04_08_2020_EX_10_28_Parties",
+      "type": "extractive",
+      "question": "In the Kiromicbiopharma,Inc agreement, who are the parties to this contract?",
+      "rank": 1,
+      "hit": true
+    },
+    {
+      "id": "cuad_DIVERSINETCORP_03_01_2012_EX_4_RESELLER__AntiAssignment",
+      "type": "extractive",
+      "question": "In the Diversinetcorp agreement, is consent or notice required before the contract is assigned?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_CCAINDUSTRIESINC_04_14_2014_EX_10_1_OUTS_ExpirationDate",
+      "type": "extractive",
+      "question": "In the Ccaindustriesinc agreement, when does the initial term expire?",
+      "rank": 2,
+      "hit": true
+    },
+    {
+      "id": "cuad_VARIABLESEPARATEACCOUNT_04_30_2014_EX_13_ExpirationDate",
+      "type": "extractive",
+      "question": "In the Variableseparateaccount agreement, when does the initial term expire?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_SightLife_Surgical_Inc_STRATEGIC_SALES_M_DocumentName",
+      "type": "extractive",
+      "question": "In the Sightlife Surgical, Inc. - Strategic Sales   Marketing Agreement agreement, what is the name of this contract?",
+      "rank": 1,
+      "hit": true
+    },
+    {
+      "id": "cuad_PROLONGINTERNATIONALCORP_03_23_1998_EX_1_AgreementDate",
+      "type": "extractive",
+      "question": "In the Prolonginternationalcorp agreement, what is the date of the agreement?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_VERTICALNETINC_04_01_2002_EX_10_19_MAINT_RenewalTerm",
+      "type": "extractive",
+      "question": "In the Verticalnetinc agreement, what is the renewal term?",
+      "rank": 4,
+      "hit": true
+    },
+    {
+      "id": "cuad_IPAYMENT_INC_05_14_2007_EX_10_1_SPONSORS_AuditRights",
+      "type": "extractive",
+      "question": "In the Ipayment,Inc agreement, what audit rights does a party have over the counterparty's records?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_QIWI_06_16_2017_EX_99_D_2_COOPERATION_AG_Parties",
+      "type": "extractive",
+      "question": "In the Qiwi agreement, who are the parties to this contract?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_VARIABLESEPARATEACCOUNT_04_30_2014_EX_13_GoverningLaw",
+      "type": "extractive",
+      "question": "In the Variableseparateaccount agreement, which law governs this contract?",
+      "rank": 4,
+      "hit": true
+    },
+    {
+      "id": "cuad_FIBROGENINC_10_01_2014_EX_10_11_COLLABOR_AntiAssignment",
+      "type": "extractive",
+      "question": "In the Fibrogeninc agreement, is consent or notice required before the contract is assigned?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_QIWI_06_16_2017_EX_99_D_2_COOPERATION_AG_ExpirationDate",
+      "type": "extractive",
+      "question": "In the Qiwi agreement, when does the initial term expire?",
+      "rank": 4,
+      "hit": true
+    },
+    {
+      "id": "cuad_Microgenics_Corporation_Collaborative_De_Insurance",
+      "type": "extractive",
+      "question": "In the Microgenics Corporation - Collaborative Development And Commercialization Agreement agreement, what insurance must be maintained?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_MPLXLP_06_17_2015_EX_10_1_TRANSPORTATION_MostFavoredNation",
+      "type": "extractive",
+      "question": "In the Mplxlp agreement, is there a most favoured nation clause?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_CardlyticsInc_20180112_S_1_EX_10_16_1100_ExpirationDate",
+      "type": "extractive",
+      "question": "In the Cardlyticsinc 20180112 S-1 Ex-10.16 11002987 Ex-10.16 Maintenance Agreement4 agreement, when does the initial term expire?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_LifewayFoodsInc_20160316_10_K_EX_10_24_9_AntiAssignment",
+      "type": "extractive",
+      "question": "In the Lifewayfoodsinc 20160316 10-K Ex-10.24 9489766 Ex-10.24 Endorsement Agreement agreement, is consent or notice required before the contract is assigned?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_SmartRxSystemsInc_20180914_1_A_EX1A_6_MA_ExpirationDate",
+      "type": "extractive",
+      "question": "In the Smartrxsystemsinc 20180914 1-A Ex1A-6 Mat Ctrct 11351705 Ex1A-6 Mat Ctrct Distributor Agreement agreement, when does the initial term expire?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_NeoformaInc_19991202_S_1A_EX_10_26_52245_RevenueProfitSharing",
+      "type": "extractive",
+      "question": "In the Neoformainc 19991202 S-1A Ex-10.26 5224521 Ex-10.26 Co-Branding Agreement agreement, what revenue or profit sharing applies?",
+      "rank": 7,
+      "hit": true
+    },
+    {
+      "id": "cuad_LIMEENERGYCO_09_09_1999_EX_10_DISTRIBUTO_WarrantyDuration",
+      "type": "extractive",
+      "question": "In the Limeenergyco agreement, how long does the warranty last?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_EhaveInc_20190515_20_F_EX_4_44_11678816__Insurance",
+      "type": "extractive",
+      "question": "In the Ehaveinc 20190515 20-F Ex-4.44 11678816 Ex-4.44 License Agreement  Reseller Agreement agreement, what insurance must be maintained?",
+      "rank": 2,
+      "hit": true
+    },
+    {
+      "id": "cuad_IdeanomicsInc_20160330_10_K_EX_10_26_951_AuditRights",
+      "type": "extractive",
+      "question": "In the Ideanomicsinc 20160330 10-K Ex-10.26 9512211 Ex-10.26 Content License Agreement agreement, what audit rights does a party have over the counterparty's records?",
+      "rank": 3,
+      "hit": true
+    },
+    {
+      "id": "cuad_BLUEHILLSBANCORP_INC_05_20_2014_EX_1_1_A_MinimumCommitment",
+      "type": "extractive",
+      "question": "In the Bluehillsbancorp,Inc agreement, what minimum commitment or minimum order applies?",
+      "rank": 6,
+      "hit": true
+    },
+    {
+      "id": "cuad_KIROMICBIOPHARMA_INC_04_08_2020_EX_10_28_RevenueProfitSharing",
+      "type": "extractive",
+      "question": "In the Kiromicbiopharma,Inc agreement, what revenue or profit sharing applies?",
+      "rank": 2,
+      "hit": true
+    },
+    {
+      "id": "cuad_NETGEAR_INC_04_21_2003_EX_10_16_DISTRIBU_GoverningLaw",
+      "type": "extractive",
+      "question": "In the Netgear,Inc agreement, which law governs this contract?",
+      "rank": 4,
+      "hit": true
+    },
+    {
+      "id": "cuad_BloomEnergyCorp_20180321_DRSA_on_S_1_EX__EffectiveDate",
+      "type": "extractive",
+      "question": "In the Bloomenergycorp 20180321 Drsa (On S-1) Ex-10 11240356 Ex-10 Maintenance Agreement agreement, what is the effective date?",
+      "rank": 3,
+      "hit": true
+    },
+    {
+      "id": "cuad_OAKTREECAPITALGROUP_LLC_03_02_2020_EX_10_GoverningLaw",
+      "type": "extractive",
+      "question": "In the Oaktreecapitalgroup,Llc agreement, which law governs this contract?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_PACIFICSYSTEMSCONTROLTECHNOLOGYINC_08_24_GoverningLaw",
+      "type": "extractive",
+      "question": "In the Pacificsystemscontroltechnologyinc agreement, which law governs this contract?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_VARIABLESEPARATEACCOUNT_04_30_2014_EX_13_MinimumCommitment",
+      "type": "extractive",
+      "question": "In the Variableseparateaccount agreement, what minimum commitment or minimum order applies?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_VERICELCORP_08_06_2019_EX_10_10_SUPPLY_A_MinimumCommitment",
+      "type": "extractive",
+      "question": "In the Vericelcorp agreement, what minimum commitment or minimum order applies?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_DIVERSINETCORP_03_01_2012_EX_4_RESELLER__UncappedLiability",
+      "type": "extractive",
+      "question": "In the Diversinetcorp agreement, is any liability uncapped?",
+      "rank": 2,
+      "hit": true
+    },
+    {
+      "id": "cuad_ScansourceInc_20190822_10_K_EX_10_38_117_UncappedLiability",
+      "type": "extractive",
+      "question": "In the Scansourceinc 20190822 10-K Ex-10.38 11793958 Ex-10.38 Distributor Agreement1 agreement, is any liability uncapped?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_FIBROGENINC_10_01_2014_EX_10_11_COLLABOR_TerminationForConvenience",
+      "type": "extractive",
+      "question": "In the Fibrogeninc agreement, can a party terminate for convenience?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_ADMA_BioManufacturing_LLC_Amendment_3_to_LiquidatedDamages",
+      "type": "extractive",
+      "question": "In the Adma Biomanufacturing, Llc -  Amendment #3 To Manufacturing Agreement agreement, what liquidated damages apply?",
+      "rank": 1,
+      "hit": true
+    },
+    {
+      "id": "cuad_NakedBrandGroupInc_20150731_POS_AM_on_S__RevenueProfitSharing",
+      "type": "extractive",
+      "question": "In the Nakedbrandgroupinc 20150731 Pos Am (On S-1) Ex-10.75 9196027 Ex-10.75 Endorsement Agreement agreement, what revenue or profit sharing applies?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_Apollo_Endosurgery_Manufacturing_and_Sup_AntiAssignment",
+      "type": "extractive",
+      "question": "In the Apollo Endosurgery - Manufacturing And Supply Agreement agreement, is consent or notice required before the contract is assigned?",
+      "rank": 2,
+      "hit": true
+    },
+    {
+      "id": "cuad_IpassInc_20181203_8_K_EX_99_1_11445874_E_CapOnLiability",
+      "type": "extractive",
+      "question": "In the Ipassinc 20181203 8-K Ex-99.1 11445874 Ex-99.1 Reseller Agreement agreement, what is the cap on liability?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_REGANHOLDINGCORP_03_31_2008_EX_10_LICENS_IrrevocableOrPerpetualLicense",
+      "type": "extractive",
+      "question": "In the Reganholdingcorp agreement, is the license grant irrevocable or perpetual?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_ADAPTIMMUNETHERAPEUTICSPLC_04_06_2017_EX_PostTerminationServices",
+      "type": "extractive",
+      "question": "In the Adaptimmunetherapeuticsplc agreement, what obligations survive termination?",
+      "rank": 1,
+      "hit": true
+    },
+    {
+      "id": "cuad_GluMobileInc_20070319_S_1A_EX_10_09_4366_Parties",
+      "type": "extractive",
+      "question": "In the Glumobileinc 20070319 S-1A Ex-10.09 436630 Ex-10.09 Content License Agreement2 agreement, who are the parties to this contract?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_Apollo_Endosurgery_Manufacturing_and_Sup_Parties",
+      "type": "extractive",
+      "question": "In the Apollo Endosurgery - Manufacturing And Supply Agreement agreement, who are the parties to this contract?",
+      "rank": 6,
+      "hit": true
+    },
+    {
+      "id": "cuad_VERTICALNETINC_04_01_2002_EX_10_19_MAINT_NoSolicitOfEmployees",
+      "type": "extractive",
+      "question": "In the Verticalnetinc agreement, is a party restricted from soliciting the counterparty's employees?",
+      "rank": 1,
+      "hit": true
+    },
+    {
+      "id": "cuad_FTENETWORKS_INC_02_18_2016_EX_99_4_STRAT_Insurance",
+      "type": "extractive",
+      "question": "In the Ftenetworks,Inc agreement, what insurance must be maintained?",
+      "rank": 3,
+      "hit": true
+    },
+    {
+      "id": "cuad_VERICELCORP_08_06_2019_EX_10_10_SUPPLY_A_AuditRights",
+      "type": "extractive",
+      "question": "In the Vericelcorp agreement, what audit rights does a party have over the counterparty's records?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_ELANDIAINTERNATIONALINC_04_25_2007_EX_10_EffectiveDate",
+      "type": "extractive",
+      "question": "In the Elandiainternationalinc agreement, what is the effective date?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_IPAYMENT_INC_05_14_2007_EX_10_1_SPONSORS_MinimumCommitment",
+      "type": "extractive",
+      "question": "In the Ipayment,Inc agreement, what minimum commitment or minimum order applies?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_GALACTICOMMTECHNOLOGIESINC_11_07_1997_EX_LicenseGrant",
+      "type": "extractive",
+      "question": "In the Galacticommtechnologiesinc agreement, what license is granted?",
+      "rank": 1,
+      "hit": true
+    },
+    {
+      "id": "cuad_CERES_INC_01_25_2012_EX_10_20_Collaborat_Exclusivity",
+      "type": "extractive",
+      "question": "In the Ceres,Inc agreement, what exclusive dealing commitment applies?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_TcPipelinesLp_20160226_10_K_EX_99_12_945_DocumentName",
+      "type": "extractive",
+      "question": "In the Tcpipelineslp 20160226 10-K Ex-99.12 9454048 Ex-99.12 Transportation Agreement agreement, what is the name of this contract?",
+      "rank": 1,
+      "hit": true
+    },
+    {
+      "id": "cuad_ADAPTIMMUNETHERAPEUTICSPLC_04_06_2017_EX_Insurance",
+      "type": "extractive",
+      "question": "In the Adaptimmunetherapeuticsplc agreement, what insurance must be maintained?",
+      "rank": 1,
+      "hit": true
+    },
+    {
+      "id": "cuad_VertexEnergyInc_20200113_8_K_EX_10_1_119_GoverningLaw",
+      "type": "extractive",
+      "question": "In the Vertexenergyinc 20200113 8-K Ex-10.1 11943624 Ex-10.1 Marketing Agreement agreement, which law governs this contract?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_OAKTREECAPITALGROUP_LLC_03_02_2020_EX_10_AuditRights",
+      "type": "extractive",
+      "question": "In the Oaktreecapitalgroup,Llc agreement, what audit rights does a party have over the counterparty's records?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_SmartRxSystemsInc_20180914_1_A_EX1A_6_MA_NoticePeriodToTerminateRenewal",
+      "type": "extractive",
+      "question": "In the Smartrxsystemsinc 20180914 1-A Ex1A-6 Mat Ctrct 11351705 Ex1A-6 Mat Ctrct Distributor Agreement agreement, what notice is required to terminate the renewal?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_SmartRxSystemsInc_20180914_1_A_EX1A_6_MA_RenewalTerm",
+      "type": "extractive",
+      "question": "In the Smartrxsystemsinc 20180914 1-A Ex1A-6 Mat Ctrct 11351705 Ex1A-6 Mat Ctrct Distributor Agreement agreement, what is the renewal term?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_CytodynInc_20200109_10_Q_EX_10_5_1194163_LicenseGrant",
+      "type": "extractive",
+      "question": "In the Cytodyninc 20200109 10-Q Ex-10.5 11941634 Ex-10.5 License Agreement agreement, what license is granted?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_CardlyticsInc_20180112_S_1_EX_10_16_1100_DocumentName",
+      "type": "extractive",
+      "question": "In the Cardlyticsinc 20180112 S-1 Ex-10.16 11002987 Ex-10.16 Maintenance Agreement4 agreement, what is the name of this contract?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_HYDRONTECHNOLOGIESINC_03_31_1997_EX_10_4_AntiAssignment",
+      "type": "extractive",
+      "question": "In the Hydrontechnologiesinc agreement, is consent or notice required before the contract is assigned?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_IGENEBIOTECHNOLOGYINC_05_13_2003_EX_1_JO_NonCompete",
+      "type": "extractive",
+      "question": "In the Igenebiotechnologyinc agreement, what non-compete restriction applies?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_KINGPHARMACEUTICALSINC_08_09_2006_EX_10__Insurance",
+      "type": "extractive",
+      "question": "In the Kingpharmaceuticalsinc agreement, what insurance must be maintained?",
+      "rank": 0,
+      "hit": false
+    },
+    {
+      "id": "cuad_NeoformaInc_19991202_S_1A_EX_10_26_52245_NonCompete",
+      "type": "extractive",
+      "question": "In the Neoformainc 19991202 S-1A Ex-10.26 5224521 Ex-10.26 Co-Branding Agreement agreement, what non-compete restriction applies?",
+      "rank": 5,
+      "hit": true
+    },
+    {
+      "id": "cuad_AudibleInc_20001113_10_Q_EX_10_32_259958_JointIpOwnership",
+      "type": "extractive",
+      "question": "In the Audibleinc 20001113 10-Q Ex-10.32 2599586 Ex-10.32 Co-Branding Agreement  Marketing Agreement  Investment Distribution Agreement agreement, is intellectual property jointly owned?",
+      "rank": 0,
+      "hit": false
+    }
+  ]
+}

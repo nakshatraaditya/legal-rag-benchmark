@@ -1,6 +1,6 @@
 """Build a labelled eval set from CUAD (Contract Understanding Atticus Dataset).
 
-CUAD is 408 real commercial contracts with ~13k expert annotations across 41
+CUAD is 510 real commercial contracts with ~13k expert annotations across 41
 clause categories, each carrying an exact character span. Two properties make it
 a far better benchmark than a synthetic corpus:
 
@@ -9,6 +9,8 @@ a far better benchmark than a synthetic corpus:
 * Half the rows have *no* answer — the clause is genuinely absent from that
   contract — which yields thousands of natural hallucination traps.
 
+This script samples from the 408 contracts in CUAD's training split.
+
 Every question is emitted against a single shared matter, so retrieval has to
 find the right clause in the right contract out of the whole corpus rather than
 being handed a pre-filtered document.
@@ -16,7 +18,7 @@ being handed a pre-filtered document.
 Usage:
     python eval/build_cuad.py --contracts 60 --seed 0
     legal-rag ingest-dir eval/corpus_cuad --matter cuad
-    python -m eval.run_eval --questions eval/questions_cuad.jsonl --label flat_cuad
+    python -m eval.run_eval --questions eval/questions_cuad.jsonl --label flat_cuad --retrieval-only
 """
 from __future__ import annotations
 

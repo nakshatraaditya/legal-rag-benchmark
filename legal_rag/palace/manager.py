@@ -150,7 +150,7 @@ class PalaceManager:
         embeddings = self._embedder.encode(texts, show_progress_bar=False).tolist()
 
         ids, embs, docs, metas = [], [], [], []
-        for chunk, embedding in zip(chunks, embeddings):
+        for chunk, embedding in zip(chunks, embeddings, strict=True):
             room = classify_topic(chunk.text)
             chunk_id = str(uuid.uuid4())
 
